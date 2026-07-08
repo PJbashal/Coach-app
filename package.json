@@ -1,0 +1,28 @@
+{
+  "name": "plates",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plates — hypertrophy workout tracker. Single-file web app, wrapped as a native iOS app with Capacitor for Apple Health.",
+  "type": "module",
+  "scripts": {
+    "sync:web": "node scripts/sync-www.mjs",
+    "gen:assets": "node scripts/gen-assets.mjs",
+    "cap:assets": "npm run gen:assets && npx @capacitor/assets generate --ios",
+    "cap:add:ios": "npm run sync:web && npx cap add ios && node scripts/patch-ios.mjs && npm run cap:assets",
+    "sync": "npm run sync:web && npx cap sync",
+    "ios": "npm run sync:web && npx cap sync ios && npx cap open ios",
+    "ios:run": "npm run sync:web && npx cap run ios"
+  },
+  "dependencies": {
+    "@capacitor/app": "^6.0.0",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/ios": "^6.1.2",
+    "@capacitor/preferences": "^6.0.0",
+    "@capacitor/status-bar": "^6.0.1",
+    "cordova-plugin-health": "^3.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.1.2"
+  }
+}

@@ -1,0 +1,139 @@
+# Plates iOS — CI on GitHub's free macOS runners (no Mac needed).
+#
+# Job 1 (build-check): runs on every push — proves the Capacitor project
+#   still compiles. No signing, no account needed.
+#
+# Job 2 (testflight): manual trigger — builds a SIGNED release and uploads
+#   it to TestFlight, so you can install Plates on your iPhone and later
+#   submit to the App Store, all without owning a Mac.
+#
+#   One-time setup for Job 2 (after enrolling at developer.apple.com, $99/yr):
+#     1. App Store Connect → Users and Access → Integrations → App Store
+#        Connect API → generate an API key (role: App Manager). Note the
+#        Key ID + Issuer ID, download the .p8 file.
+#     2. Create the app record: App Store Connect → Apps → "+" → New App →
+#        bundle ID com.pankajbashal.plates.
+#     3. Make a distribution certificate: on any machine run
+#          openssl req -new -newkey rsa:2048 -nodes -keyout dist.key -out dist.csr
+#        upload dist.csr at developer.apple.com → Certificates → "+" →
+#        Apple Distribution, download the .cer, then bundle it:
+#          openssl x509 -in distribution.cer -inform DER -out dist.pem
+#          openssl pkcs12 -export -out dist.p12 -inkey dist.key -in dist.pem
+#        (pick an export password — that's P12_PASSWORD)
+#     4. developer.apple.com → Profiles → "+" → App Store → select the app ID
+#        and certificate → download the profile, NAME IT "Plates_AppStore".
+#     5. Repo → Settings → Secrets and variables → Actions → add secrets:
+#          APPLE_TEAM_ID               (developer.apple.com → Membership)
+#          BUILD_CERTIFICATE_BASE64    (base64 of dist.p12)
+#          P12_PASSWORD                (from step 3)
+#          PROVISIONING_PROFILE_BASE64 (base64 of the .mobileprovision)
+#          APPSTORE_KEY_ID             (from step 1)
+#          APPSTORE_ISSUER_ID          (from step 1)
+#          APPSTORE_PRIVATE_KEY        (contents of the .p8 file)
+#        base64 on Windows PowerShell:
+#          [Convert]::ToBase64String([IO.File]::ReadAllBytes("dist.p12"))
+#     6. Actions tab → "iOS build" → Run workflow → job: testflight.
+
+name: iOS build
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Which job to run"
+        type: choice
+        options: [build-check, testflight]
+        default: build-check
+
+jobs:
+  build-check:
+    if: github.event_name == 'push' || inputs.job == 'build-check'
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install JS dependencies
+        run: npm install
+      - name: Add iOS platform (www sync, plist patch, icons/splash, pod install)
+        run: npm run cap:add:ios
+      - name: Compile (no code signing)
+        working-directory: ios/App
+        run: |
+          xcodebuild \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+  testflight:
+    if: github.event_name == 'workflow_dispatch' && inputs.job == 'testflight'
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install JS dependencies
+        run: npm install
+      - name: Add iOS platform (www sync, plist patch, icons/splash, pod install)
+        run: npm run cap:add:ios
+
+      - name: Import signing certificate
+        uses: apple-actions/import-codesign-certs@v3
+        with:
+          p12-file-base64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
+          p12-password: ${{ secrets.P12_PASSWORD }}
+
+      - name: Install provisioning profile
+        run: |
+          mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
+          echo "${{ secrets.PROVISIONING_PROFILE_BASE64 }}" | base64 --decode \
+            > ~/Library/MobileDevice/Provisioning\ Profiles/plates.mobileprovision
+
+      - name: Archive (signed)
+        working-directory: ios/App
+        run: |
+          xcodebuild \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/Plates.xcarchive" \
+            DEVELOPMENT_TEAM="${{ secrets.APPLE_TEAM_ID }}" \
+            CODE_SIGN_STYLE=Manual \
+            PROVISIONING_PROFILE_SPECIFIER="Plates_AppStore" \
+            CODE_SIGN_IDENTITY="Apple Distribution" \
+            archive
+
+      - name: Export .ipa
+        run: |
+          cat > "$RUNNER_TEMP/export.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>teamID</key><string>${{ secrets.APPLE_TEAM_ID }}</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>provisioningProfiles</key>
+            <dict><key>com.pankajbashal.plates</key><string>Plates_AppStore</string></dict>
+          </dict></plist>
+          EOF
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/Plates.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/export.plist" \
+            -exportPath "$RUNNER_TEMP/export"
+
+      - name: Upload to TestFlight
+        uses: apple-actions/upload-testflight-build@v3
+        with:
+          app-path: ${{ runner.temp }}/export/App.ipa
+          issuer-id: ${{ secrets.APPSTORE_ISSUER_ID }}
+          api-key-id: ${{ secrets.APPSTORE_KEY_ID }}
+          api-private-key: ${{ secrets.APPSTORE_PRIVATE_KEY }}

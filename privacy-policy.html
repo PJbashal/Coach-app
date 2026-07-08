@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plates — Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 680px; margin: 0 auto; padding: 32px 20px 80px;
+    line-height: 1.6; color: #10151D; background: #F4F6F9;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { color: #F5F7FA; background: #0E1116; }
+    a { color: #00E07E; }
+  }
+  h1 { font-size: 28px; letter-spacing: -0.02em; }
+  h2 { font-size: 18px; margin-top: 32px; }
+  .tld { padding: 16px; border-radius: 12px; background: rgba(0,224,126,0.10); border: 1px solid rgba(0,224,126,0.25); }
+  a { color: #007147; }
+  .updated { opacity: 0.6; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>Plates — Privacy Policy</h1>
+<p class="updated">Last updated: July 8, 2026</p>
+
+<p class="tld"><strong>The short version:</strong> Plates has no accounts, no
+analytics, no ads, and no server of ours. Your workouts, nutrition logs, and
+settings live on your device and nowhere else. The only times data leaves your
+device are the optional features you explicitly turn on, described below —
+and even then, we never see it.</p>
+
+<h2>Data we collect</h2>
+<p>None. Plates does not operate any backend. We cannot see your workouts,
+your meals, your photos, your name, or anything else. There is no sign-up,
+no tracking, and no third-party analytics SDK.</p>
+
+<h2>Where your data lives</h2>
+<p>Everything you log is stored locally on your device (browser storage,
+mirrored to iOS app storage in the native app). Deleting the app deletes the
+data. You can export a JSON backup at any time from Profile → Data; backup
+files never include your API keys or connection tokens.</p>
+
+<h2>Optional features that talk to other services</h2>
+<p>Each of these is off until you enable it, and each request goes directly
+from your device to the service — never through us:</p>
+<ul>
+  <li><strong>AI coaching (Anthropic Claude).</strong> If you add your own
+  Anthropic API key, coaching questions, workout context, and — only when you
+  use those features — meal or physique photos are sent to Anthropic's API to
+  generate a response. Photos are sent for that single request and are never
+  stored by Plates. Your key is stored only on your device. Anthropic's
+  handling is governed by its own privacy policy.</li>
+  <li><strong>Food database search.</strong> Food name searches and barcode
+  numbers are sent to Open Food Facts and the USDA FoodData Central API to
+  look up nutrition facts. Only the search text/barcode is sent.</li>
+  <li><strong>Strava sync.</strong> If you connect Strava, OAuth happens
+  through a bridge worker that you deploy and own; Plates requests read-only
+  activity access and stores the tokens only on your device. Disconnecting
+  removes the tokens.</li>
+  <li><strong>Apple Health (iOS app).</strong> With your permission, Plates
+  writes finished workouts to Apple Health and reads body weight. Health data
+  never leaves your device through Plates.</li>
+</ul>
+
+<h2>Camera</h2>
+<p>The camera is used only while you scan a food barcode or take a meal
+photo, and only when you initiate it. Barcode frames are processed on-device;
+meal photos are sent to Anthropic only if you use AI photo logging (see
+above) and are never saved.</p>
+
+<h2>Children</h2>
+<p>Plates is not directed at children under 13 and does not knowingly collect
+information from anyone — including children.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the update will be posted at this URL with a new
+"last updated" date. Since Plates collects nothing, changes are unlikely to
+be interesting.</p>
+
+<h2>Contact</h2>
+<p>Questions: <a href="mailto:pankajbashal@gmail.com">pankajbashal@gmail.com</a></p>
+</body>
+</html>

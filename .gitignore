@@ -1,0 +1,38 @@
+# WHITELIST MODE — this folder contains unrelated personal files (chat.db,
+# imessage_export, etc.) that must never reach a remote. Everything is
+# ignored by default; Plates files are opted in explicitly below.
+*
+
+# --- Plates app ---
+!index.html
+!package.json
+!capacitor.config.json
+!strava-worker.js
+!privacy-policy.html
+
+# --- Build scripts (allow the dir, then only the listed files) ---
+!scripts/
+scripts/*
+!scripts/sync-www.mjs
+!scripts/gen-assets.mjs
+!scripts/patch-ios.mjs
+
+# --- CI ---
+!.github/
+!.github/**
+
+# --- Docs ---
+!README-NATIVE.md
+!README-INTEGRATIONS.md
+!STORE-LISTING.md
+!APP-STORE-CHECKLIST.md
+
+# --- Repo meta ---
+!.gitignore
+
+# Generated output stays ignored even if patterns above ever widen:
+www/
+ios/
+assets/
+node_modules/
+._check.js

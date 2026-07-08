@@ -1,0 +1,15 @@
+{
+  "appId": "com.pankajbashal.plates",
+  "appName": "Plates",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "always",
+    "backgroundColor": "#0E1116"
+  },
+  "plugins": {
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0E1116"
+    }
+  }
+}
