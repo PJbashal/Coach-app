@@ -2759,15 +2759,47 @@ const Strava = {
   workerUrl() { return (App.state.user.stravaWorkerUrl || "").trim().replace(/\/+$/, ""); },
   connected() { return !!(App.state.strava && App.state.strava.refreshToken); },
 
-  // Send the user to Strava's consent screen; the worker bounces them back
-  // to this exact page with tokens in the #fragment (handled in App.init).
+  // Send the user to Strava's consent screen. In the browser the worker
+  // bounces them straight back here with tokens in the #fragment (handled
+  // in App.init). The native shell and file:// can't receive an https
+  // redirect, so they use connect-code mode: consent opens in the system
+  // browser, the worker shows a code, and the user pastes it into Plates.
   connect() {
     const w = this.workerUrl();
     if (!w) { alert("Paste your Strava bridge worker URL first — see README-INTEGRATIONS.md for the 5-minute setup."); return; }
-    const app = location.origin === "null" || location.protocol === "file:"
-      ? null : location.href.split("#")[0];
-    if (!app) { alert("Strava connect needs the app served over http(s) — open Plates via the preview server or your tunnel link, not as a local file."); return; }
-    location.href = `${w}/auth?app=${encodeURIComponent(app)}`;
+    const needsManual = Health.isNative() || location.protocol === "file:" || location.origin === "null";
+    if (needsManual) {
+      App.stravaAwaitCode = true;
+      window.open(`${w}/auth?app=manual`, "_blank");
+      App.render();
+      return;
+    }
+    location.href = `${w}/auth?app=${encodeURIComponent(location.href.split("#")[0])}`;
+  },
+
+  // Connect-code mode: accept the base64 payload the worker displayed.
+  absorbCode(code) {
+    try {
+      const tok = JSON.parse(atob((code || "").trim()));
+      if (!tok.refresh_token) throw new Error("no refresh token");
+      App.state.strava = {
+        athlete: tok.athlete || "",
+        accessToken: tok.access_token,
+        refreshToken: tok.refresh_token,
+        expiresAt: tok.expires_at || 0,
+        lastSync: "",
+        activities: App.state.strava?.activities || [],
+      };
+      App.stravaAwaitCode = false;
+      App.saveState();
+      App.render();
+      showMascot("Strava connected! 🏃 Syncing…");
+      this.sync();
+      return true;
+    } catch (e) {
+      alert("That doesn't look like a valid connect code — copy the whole code from the Strava page and try again.");
+      return false;
+    }
   },
 
   // Called from App.init when the callback lands with #strava=<base64 json>.
@@ -2885,6 +2917,7 @@ const App = {
   coachBusy: false,     // a coach response is currently streaming
   physique: null,       // physique-analysis flow state (transient; photos never persisted)
   foodAdd: null,        // add-food overlay state (transient)
+  stravaAwaitCode: false, // native/file connect-code flow in progress (transient)
   _barcodeStream: null, // active camera stream for barcode scanning
 
   async init() {
@@ -4260,7 +4293,12 @@ const App = {
             <span class="l">Strava <span class="muted" style="font-weight:600;">(cardio sync)</span></span>
             <input type="url" data-setting="stravaworker" value="${escapeHTML(u.stravaWorkerUrl)}" placeholder="https://plates-strava.you.workers.dev" autocomplete="off" style="width:100%;text-align:left;" />
             <button class="btn btn-primary btn-block mt-12" data-action="strava-connect">Connect Strava</button>
-            <div class="goal-blurb" style="text-align:left;">Needs a free 5-minute one-time setup: deploy <strong>strava-worker.js</strong> to Cloudflare (keeps your Strava secret off this device), paste its URL above, then connect. Full steps in <strong>README-INTEGRATIONS.md</strong>. Synced cardio earns +${XP.cardio} XP per activity.</div>
+            ${this.stravaAwaitCode ? `
+            <div class="goal-blurb" style="text-align:left;">Approve Plates in the browser tab that just opened, then copy the connect code it shows and paste it here:</div>
+            <input type="text" id="stravaCode" placeholder="Paste connect code…" autocomplete="off" style="width:100%;text-align:left;" />
+            <button class="btn btn-block mt-12" data-action="strava-code-apply">Apply code</button>
+            ` : `
+            <div class="goal-blurb" style="text-align:left;">Needs a free 5-minute one-time setup: deploy <strong>strava-worker.js</strong> to Cloudflare (keeps your Strava secret off this device), paste its URL above, then connect. Full steps in <strong>README-INTEGRATIONS.md</strong>. Synced cardio earns +${XP.cardio} XP per activity.</div>`}
           </div>
           `}
         </div>
@@ -5062,6 +5100,10 @@ const App = {
       if (stravaInput) this.state.user.stravaWorkerUrl = stravaInput.value.trim();
       this.saveState();
       Strava.connect();
+    }));
+    $$('[data-action="strava-code-apply"]').forEach(b => b.addEventListener("click", () => {
+      const inp = $("#stravaCode");
+      if (inp && inp.value.trim()) Strava.absorbCode(inp.value);
     }));
     $$('[data-action="strava-sync"]').forEach(b => b.addEventListener("click", () => { b.disabled = true; b.textContent = "Syncing…"; Strava.sync(); }));
     $$('[data-action="strava-disconnect"]').forEach(b => b.addEventListener("click", () => {

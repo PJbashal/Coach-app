@@ -34,12 +34,17 @@ tier, no server to maintain, and your Strava secret never touches your phone.
 
 ## Step 3 — Connect inside Plates (30 sec)
 
-1. Open Plates **over http(s)** — the preview server or your tunnel link.
-   (OAuth can't round-trip to a `file://` page.)
-2. **Profile → Integrations → Strava**: paste the worker URL, tap
+**In a browser (http/https):**
+1. **Profile → Integrations → Strava**: paste the worker URL, tap
    **Connect Strava**, approve on Strava's consent screen.
-3. You'll land back in Plates with a "Strava connected!" toast and an
+2. You'll land back in Plates with a "Strava connected!" toast and an
    automatic first sync. After that, use **Sync now** whenever you like.
+
+**In the native iOS app (or a file:// page):** the same Connect button
+opens Strava in your browser; after you approve, the page shows a
+**connect code** — copy it, switch back to Plates, and paste it into the
+field that appeared under the Connect button. Same result, no redirect
+needed.
 
 ## What syncs, and how it's stored
 

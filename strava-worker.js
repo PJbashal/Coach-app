@@ -44,9 +44,12 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { headers: CORS });
 
     // ---- 1. Kick off OAuth. `app` is where to send the user back afterwards.
+    // `app=manual` = connect-code mode: the callback shows a copyable code
+    // instead of redirecting (used by the native iOS app, which can't
+    // receive an https redirect).
     if (url.pathname === "/auth") {
       const app = url.searchParams.get("app") || "";
-      if (!/^https?:\/\//.test(app)) return json({ error: "missing ?app=<plates-url>" }, 400);
+      if (app !== "manual" && !/^https?:\/\//.test(app)) return json({ error: "missing ?app=<plates-url>" }, 400);
       const authorize = new URL("https://www.strava.com/oauth/authorize");
       authorize.searchParams.set("client_id", env.STRAVA_CLIENT_ID);
       authorize.searchParams.set("redirect_uri", `${url.origin}/callback`);
@@ -62,8 +65,13 @@ export default {
     if (url.pathname === "/callback") {
       const code = url.searchParams.get("code");
       const app = url.searchParams.get("state") || "";
-      if (url.searchParams.get("error")) return Response.redirect(`${app}#strava_error=denied`, 302);
-      if (!code || !/^https?:\/\//.test(app)) return json({ error: "bad callback" }, 400);
+      const manual = app === "manual";
+      if (url.searchParams.get("error")) {
+        return manual
+          ? new Response("Strava connection was cancelled. You can close this tab.", { headers: { "Content-Type": "text/plain" } })
+          : Response.redirect(`${app}#strava_error=denied`, 302);
+      }
+      if (!code || (!manual && !/^https?:\/\//.test(app))) return json({ error: "bad callback" }, 400);
 
       const res = await fetch("https://www.strava.com/oauth/token", {
         method: "POST",
@@ -75,7 +83,11 @@ export default {
           grant_type: "authorization_code",
         }),
       });
-      if (!res.ok) return Response.redirect(`${app}#strava_error=exchange_failed`, 302);
+      if (!res.ok) {
+        return manual
+          ? new Response("Token exchange failed — go back to Plates and try Connect again.", { status: 502, headers: { "Content-Type": "text/plain" } })
+          : Response.redirect(`${app}#strava_error=exchange_failed`, 302);
+      }
       const tok = await res.json();
       const payload = btoa(JSON.stringify({
         access_token: tok.access_token,
@@ -83,6 +95,20 @@ export default {
         expires_at: tok.expires_at, // unix seconds
         athlete: tok.athlete ? `${tok.athlete.firstname || ""} ${tok.athlete.lastname || ""}`.trim() : "",
       }));
+      if (manual) {
+        // Native app flow: show the code to copy back into Plates.
+        const page = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Plates × Strava</title>
+<style>body{font-family:-apple-system,sans-serif;background:#0E1116;color:#F5F7FA;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;text-align:center}
+code{display:block;background:#1B2029;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px;margin:16px 0;word-break:break-all;font-size:12px;max-width:420px}
+button{background:#00E07E;color:#002914;border:none;border-radius:12px;padding:14px 28px;font-size:16px;font-weight:800;box-shadow:0 4px 0 #009155}
+p{color:#A9B2C0;max-width:420px;line-height:1.5}</style></head><body><div>
+<h1>Strava connected ✓</h1>
+<p>Copy this connect code, switch back to Plates, and paste it under Profile → Integrations → Strava.</p>
+<code id="c">${payload}</code>
+<button onclick="navigator.clipboard.writeText(document.getElementById('c').textContent).then(()=>this.textContent='Copied ✓')">Copy code</button>
+</div></body></html>`;
+        return new Response(page, { headers: { "Content-Type": "text/html" } });
+      }
       return Response.redirect(`${app}#strava=${payload}`, 302);
     }
 
