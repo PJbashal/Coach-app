@@ -6,7 +6,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#0E1116" />
+<meta name="apple-mobile-web-app-title" content="Plates" />
 <title>Plates — Hypertrophy Tracker</title>
+<!-- Installable web app: home-screen icon, standalone window, offline via sw.js.
+     Relative paths so this works at the GitHub Pages sub-path and locally. -->
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="icon" href="icons/icon-192.png" />
 <!-- Nunito — the rounded, friendly face used by Duolingo-class apps. Loaded
      from Google Fonts; if offline the system stack takes over gracefully. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -6432,6 +6438,15 @@ function spawnConfetti(count = 80) {
    BOOT
    ============================================================= */
 document.addEventListener("DOMContentLoaded", () => App.init());
+
+// Register the service worker so Plates installs to the home screen and runs
+// offline. Skipped on file:// (no secure context) and inside the Capacitor
+// native shell (which already bundles every asset locally).
+if ("serviceWorker" in navigator && location.protocol.startsWith("http") && !Health.isNative()) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch((e) => console.warn("SW registration failed:", e));
+  });
+}
 </script>
 </body>
 </html>

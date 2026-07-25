@@ -10,6 +10,12 @@
 !strava-worker.js
 !privacy-policy.html
 
+# --- Installable web app (served by GitHub Pages) ---
+!manifest.webmanifest
+!sw.js
+!icons/
+!icons/*.png
+
 # --- Build scripts (allow the dir, then only the listed files) ---
 !scripts/
 scripts/*

@@ -112,3 +112,20 @@ const splash = render(2732, 300);
 writeFileSync(join(root, "assets", "splash.png"), splash);
 writeFileSync(join(root, "assets", "splash-dark.png"), splash);
 console.log("assets/splash.png + splash-dark.png (2732×2732)");
+
+// ---- PWA icons ----
+// These live in icons/ (committed, unlike assets/) because GitHub Pages
+// serves them straight from the repo root for the installable web app.
+mkdirSync(join(root, "icons"), { recursive: true });
+const PLATE = 0.376; // plate radius as a fraction of tile size (matches the iOS icon)
+for (const size of [192, 512]) {
+  writeFileSync(join(root, "icons", `icon-${size}.png`), render(size, size * PLATE));
+  console.log(`icons/icon-${size}.png`);
+}
+// apple-touch-icon: iOS rounds the corners itself, so full-bleed art is right.
+writeFileSync(join(root, "icons", "apple-touch-icon.png"), render(180, 180 * PLATE));
+console.log("icons/apple-touch-icon.png (180×180)");
+// Maskable: Android may crop to a circle — keep the mark inside the 80% safe
+// zone so nothing important is clipped.
+writeFileSync(join(root, "icons", "maskable-512.png"), render(512, 512 * 0.30));
+console.log("icons/maskable-512.png (512×512, safe-zone padded)");
