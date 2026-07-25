@@ -17,7 +17,7 @@
  *
  * Bump CACHE when shipping a release to evict the old asset set.
  */
-const CACHE = "plates-v1";
+const CACHE = "sherfit-v2";
 
 // The app shell — everything needed to boot with no network at all.
 const SHELL = [
@@ -27,6 +27,10 @@ const SHELL = [
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/apple-touch-icon.png",
+  "sherfit/sheru/sheru-neutral.svg",
+  "sherfit/sheru/sheru-proud.svg",
+  "sherfit/sheru/sheru-hyped.svg",
+  "sherfit/sheru/sheru-disappointed.svg",
 ];
 
 // CDN origins worth keeping offline copies of.

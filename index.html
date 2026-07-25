@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="theme-color" content="#0E1116" />
-<meta name="apple-mobile-web-app-title" content="Plates" />
-<title>Plates — Hypertrophy Tracker</title>
+<meta name="theme-color" content="#0E0E10" />
+<meta name="apple-mobile-web-app-title" content="SherFit" />
+<title>SherFit — Train Like a Sher</title>
 <!-- Installable web app: home-screen icon, standalone window, offline via sw.js.
      Relative paths so this works at the GitHub Pages sub-path and locally. -->
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="icon" href="icons/icon-192.png" />
-<!-- Nunito — the rounded, friendly face used by Duolingo-class apps. Loaded
-     from Google Fonts; if offline the system stack takes over gracefully. -->
+<!-- SherFit type: Anton (heavy condensed display — headers, stats, buttons)
+     and Archivo (body/UI, weights 400–800). Loaded from Google Fonts; if
+     offline the system stack takes over gracefully. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900;1000&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap">
 <!-- canvas-confetti (ISC) — premium celebrations. Loaded async from CDN; if it
      fails (offline / double-clicked file), the app falls back to its built-in
      CSS confetti, so nothing breaks. -->
@@ -35,89 +36,115 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* ============================================================
+   SHERFIT DESIGN TOKENS
+   Values come from the SherFit handoff (tokens/*.css). The legacy
+   Plates variable NAMES are kept and remapped so every existing
+   component re-skins at once instead of needing 136 edits.
+   Dark mode only — SherFit has no light theme.
+   ============================================================ */
 :root {
-  /* Surfaces — layered blue-charcoal (each tier visibly lighter, so cards
-     actually separate from the background instead of reading as mud) */
-  --bg: #0E1116;
-  --bg-elev: #171B22;
-  --card: #1B2029;
-  --card-hover: #222834;
-  --border: rgba(255,255,255,0.07);
-  --border-strong: rgba(255,255,255,0.14);
+  /* ---- SherFit native names (use these for new work) ---- */
+  --bg-0: #0E0E10;
+  --bg-1: #151518;
+  --surface-card: #1B1B1F;
+  --surface-elevated: #232328;
+  --surface-sunken: #0A0A0C;
+  --border-subtle: #26262C;
 
-  /* Text — cool blue-tinted neutrals */
-  --text: #F5F7FA;
-  --text-dim: #A9B2C0;
-  --text-muted: #6E7887;
+  --gold-300: #FFD972;
+  --gold-400: #F8C43D;
+  --gold-500: #EDAD1F;      /* the lion, streaks, premium */
+  --gold-600: #C4880F;      /* pressed edge */
+  --gold-glow: rgba(237, 173, 31, 0.18);
 
-  /* Accent — warmer emerald (less "terminal neon", more Duolingo-energy) */
-  --accent: #00E07E;
-  --accent-soft: #00B868;
-  --accent-deep: #009155;   /* hard bottom edge of 3D buttons */
-  --accent-glow: rgba(0, 224, 126, 0.35);
-  --accent-faint: rgba(0, 224, 126, 0.10);
+  --orange-400: #FF7A3D;
+  --orange-500: #FF5A1F;    /* CTAs only — one per screen */
+  --orange-600: #D6420C;    /* pressed edge */
+  --orange-glow: rgba(255, 90, 31, 0.20);
+
+  --text-on-accent: #171204;  /* dark ink on gold/orange fills */
+  --success: #4FC66A;
+  --danger: #F2545B;
+
+  /* Motion */
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ---- Legacy Plates names, remapped to SherFit ---- */
+  --bg: var(--bg-0);
+  --bg-elev: var(--bg-1);
+  --card: var(--surface-card);
+  --card-hover: var(--surface-elevated);
+  --border: #26262C;
+  --border-strong: #34343C;
+
+  --text: #F7F6F2;
+  --text-dim: #A3A3AC;
+  --text-muted: #66666F;
+
+  /* Accent = GOLD: highlights, stats, streaks, rings, premium.
+     CTAs use --cta (orange) instead — see .btn-primary. */
+  --accent: var(--gold-500);
+  --accent-soft: var(--gold-400);
+  --accent-deep: var(--gold-600);
+  --accent-glow: var(--gold-glow);
+  --accent-faint: rgba(237, 173, 31, 0.10);
+  --cta: var(--orange-500);
+  --cta-deep: var(--orange-600);
 
   /* Semantic */
-  --pr: #FFD400;
-  --pr-glow: rgba(255, 212, 0, 0.45);
-  --warn: #FF9500;
-  --over: #FF4D73;
+  --pr: var(--gold-300);
+  --pr-glow: rgba(255, 217, 114, 0.45);
+  --warn: var(--orange-400);
+  --over: var(--danger);
 
-  /* Gamification "blend" palette — vibrant pops used only on reward surfaces
-     (XP, levels, streak, daily rings) so the base stays premium. */
-  --xp: #00E0FF;            /* XP / level — electric cyan */
-  --xp-glow: rgba(0, 224, 255, 0.4);
-  --streak: #FF7A1A;        /* streak flame — warm orange */
-  --streak-glow: rgba(255, 122, 26, 0.45);
-  --level: #B779FF;         /* level-up — purple */
-  --level-glow: rgba(183, 121, 255, 0.45);
-  --water: #3BA7FF;         /* water ring — blue */
-  --food: #FFB23E;          /* food ring — amber */
+  /* Reward surfaces. Streak is gold per the brand rule; the three daily
+     rings stay visually distinct so they can be told apart at a glance. */
+  --xp: var(--gold-300);
+  --xp-glow: rgba(255, 217, 114, 0.40);
+  --streak: var(--gold-500);
+  --streak-glow: var(--gold-glow);
+  --level: var(--orange-400);        /* celebration energy */
+  --level-glow: var(--orange-glow);
+  --water: #5B9DFF;                  /* extension: no ring colors in the handoff */
+  --food: var(--success);
 
-  /* Radius / spacing */
-  --r-sm: 12px;
-  --r-md: 16px;
-  --r-lg: 22px;
-  --r-xl: 28px;
+  /* Radius — chunky per SherFit: 10 chips, 14 buttons/inputs, 18 cards, 24 sheets */
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-xl: 24px;
 
-  /* Shadow — soft depth instead of hairline outlines everywhere */
-  --shadow-card: 0 1px 0 rgba(255,255,255,0.03) inset, 0 8px 24px rgba(0,0,0,0.25);
+  /* Shadow — soft ambient only; interactive depth comes from hard edges */
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.35);
 
-  /* Type — Nunito (rounded, chunky, fun) with a graceful system fallback */
-  --font: "Nunito", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-num: "Nunito", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
-}
-
-/* Light mode (toggle adds .light to <html>) */
-html.light {
-  --bg: #F4F6F9;
-  --bg-elev: #FFFFFF;
-  --card: #FFFFFF;
-  --card-hover: #EEF1F5;
-  --border: rgba(15,23,42,0.08);
-  --border-strong: rgba(15,23,42,0.16);
-  --text: #10151D;
-  --text-dim: #4B5666;
-  --text-muted: #8792A2;
-  --accent: #00A868;
-  --accent-soft: #008C57;
-  --accent-deep: #007147;
-  --accent-glow: rgba(0, 168, 104, 0.30);
-  --accent-faint: rgba(0, 168, 104, 0.10);
-  --shadow-card: 0 1px 2px rgba(15,23,42,0.05), 0 8px 24px rgba(15,23,42,0.06);
+  /* Type — Anton (display: headers, stats, buttons) + Archivo (body/UI) */
+  --font: "Archivo", -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
+  --font-num: "Anton", "Arial Narrow", -apple-system, system-ui, sans-serif;
 }
 
 html, body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
-  font-weight: 500;
-  font-size: 16px;
+  font-weight: 400;
+  font-size: 15px;
   line-height: 1.5;
   letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overscroll-behavior-y: none;
+  /* Anton ships a single weight — without this the browser fakes the bold
+     weights the old Nunito styling asks for, which smears the display face. */
+  font-synthesis: none;
+}
+
+/* Everything set in the display face is uppercase with tight leading, per
+   the brand rule. One place to enforce it instead of 33 call sites. */
+[style*="--font-num"], .num, .stat-num, .hero h1, .display {
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 body {
@@ -181,7 +208,6 @@ input, select {
   z-index: 50;
   padding: 6px;
 }
-html.light .nav { background: rgba(255,255,255,0.9); box-shadow: 0 12px 32px rgba(15,23,42,0.14); }
 .nav-inner {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -269,33 +295,40 @@ html.light .nav { background: rgba(255,255,255,0.9); box-shadow: 0 12px 32px rgb
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 14px 20px;
+  padding: 16px 20px;
   border-radius: var(--r-md);
-  background: var(--card-hover);
+  background: var(--surface-elevated);
   color: var(--text);
   font-weight: 800;
   font-size: 15px;
-  letter-spacing: 0.01em;
-  border: 1px solid var(--border);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--border-strong);
   border-bottom: none;
-  box-shadow: 0 4px 0 rgba(0,0,0,0.45);
-  transition: transform 90ms ease, box-shadow 90ms ease, background 180ms ease, filter 180ms ease;
+  box-shadow: 0 4px 0 var(--surface-sunken);
+  transition: transform 90ms linear, box-shadow 90ms linear, background 90ms linear, filter 180ms ease;
 }
-.btn:active { transform: translateY(4px); box-shadow: 0 0 0 rgba(0,0,0,0.45); }
+.btn:active { transform: translateY(4px); box-shadow: 0 0 0 transparent; }
+/* Primary = the single orange CTA per screen (SherFit's strictest color rule) */
 .btn-primary {
-  background: var(--accent);
-  color: #002914;
+  background: var(--cta);
+  color: var(--text-on-accent);
   border-color: transparent;
-  box-shadow: 0 4px 0 var(--accent-deep);
+  box-shadow: 0 4px 0 var(--cta-deep);
 }
-.btn-primary:hover { filter: brightness(1.06); }
-.btn-primary:active { transform: translateY(4px); box-shadow: 0 0 0 var(--accent-deep); }
+.btn-primary:hover { background: var(--orange-400); filter: none; }
+.btn-primary:active { transform: translateY(4px); box-shadow: 0 0 0 transparent; }
+/* Gold = streaks, premium, Sher Club — never a primary action */
+.btn-gold {
+  background: var(--gold-500);
+  color: var(--text-on-accent);
+  border-color: transparent;
+  box-shadow: 0 4px 0 var(--gold-600);
+}
+.btn-gold:hover { background: var(--gold-400); }
+.btn-gold:active { transform: translateY(4px); box-shadow: 0 0 0 transparent; }
 .btn-block { width: 100%; }
-.btn-danger { color: var(--over); border-color: rgba(255,77,115,0.3); }
-html.light .btn { box-shadow: 0 4px 0 rgba(15,23,42,0.14); }
-html.light .btn:active { box-shadow: 0 0 0 rgba(15,23,42,0.14); }
-html.light .btn-primary { box-shadow: 0 4px 0 var(--accent-deep); color: #FFFFFF; }
-html.light .btn-primary:active { box-shadow: 0 0 0 var(--accent-deep); }
+.btn-danger { color: var(--danger); border-color: rgba(242,84,91,0.3); }
 
 /* ============================================================
    TODAY SCREEN
@@ -416,7 +449,7 @@ html.light .btn-primary:active { box-shadow: 0 0 0 var(--accent-deep); }
   transition: opacity 220ms ease, transform 220ms cubic-bezier(.2,.9,.3,1.4);
   flex: none;
 }
-.ex-head .check svg { width: 14px; height: 14px; stroke: #002914; }
+.ex-head .check svg { width: 14px; height: 14px; stroke: var(--text-on-accent); }
 .ex-head .progress-dot {
   width: 14px; height: 6px;
   border-radius: 999px;
@@ -524,7 +557,7 @@ html.light .btn-primary:active { box-shadow: 0 0 0 var(--accent-deep); }
   border-radius: 50%;
   background: var(--accent);
   border: none;
-  box-shadow: 0 0 0 4px rgba(0,224,126,0.18);
+  box-shadow: 0 0 0 4px rgba(237, 173, 31, 0.18);
 }
 
 /* AI coach suggestion */
@@ -532,8 +565,8 @@ html.light .btn-primary:active { box-shadow: 0 0 0 var(--accent-deep); }
   margin-top: 14px;
   padding: 14px;
   border-radius: var(--r-md);
-  background: linear-gradient(135deg, rgba(0,224,126,0.10), rgba(0,224,126,0.02));
-  border: 1px solid rgba(0,224,126,0.25);
+  background: linear-gradient(135deg, rgba(237, 173, 31, 0.10), rgba(237, 173, 31, 0.02));
+  border: 1px solid rgba(237, 173, 31, 0.25);
   position: relative;
   animation: coachIn 280ms cubic-bezier(.2,.7,.2,1);
 }
@@ -671,9 +704,9 @@ html.light .btn-primary:active { box-shadow: 0 0 0 var(--accent-deep); }
   border-radius: 5px;
   background: var(--card);
 }
-.cal-cell.l1 { background: rgba(0,224,126,0.18); }
-.cal-cell.l2 { background: rgba(0,224,126,0.40); }
-.cal-cell.l3 { background: rgba(0,224,126,0.65); }
+.cal-cell.l1 { background: rgba(237, 173, 31, 0.18); }
+.cal-cell.l2 { background: rgba(237, 173, 31, 0.40); }
+.cal-cell.l3 { background: rgba(237, 173, 31, 0.65); }
 .cal-cell.l4 { background: var(--accent); box-shadow: 0 0 6px var(--accent-glow); }
 
 .history-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
@@ -732,11 +765,11 @@ html.light .btn-primary:active { box-shadow: 0 0 0 var(--accent-deep); }
   border-radius: 50%;
   background: linear-gradient(135deg, var(--accent), var(--accent-soft));
   display: grid; place-items: center;
-  color: #002914;
+  color: var(--text-on-accent);
   font-weight: 800;
   font-size: 24px;
   letter-spacing: -0.02em;
-  box-shadow: 0 0 24px rgba(0,224,126,0.18);
+  box-shadow: 0 0 24px rgba(237, 173, 31, 0.18);
 }
 .profile-head .name {
   font-size: 22px;
@@ -796,7 +829,7 @@ html.light .btn-primary:active { box-shadow: 0 0 0 var(--accent-deep); }
 }
 .toggle button.on {
   background: var(--accent);
-  color: #002914;
+  color: var(--text-on-accent);
 }
 
 /* ============================================================
@@ -935,7 +968,6 @@ html.light .btn-primary:active { box-shadow: 0 0 0 var(--accent-deep); }
   box-shadow: 0 16px 48px rgba(0,0,0,0.55);
   animation: rtIn 300ms cubic-bezier(.2,.9,.3,1.2);
 }
-html.light .rest-timer { background: rgba(255,255,255,0.96); }
 @keyframes rtIn {
   from { opacity: 0; transform: translateX(-50%) translateY(24px); }
   to   { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -966,7 +998,7 @@ html.light .rest-timer { background: rgba(255,255,255,0.96); }
   transition: transform 120ms ease;
 }
 .rt-btn:active { transform: scale(0.92); }
-.rt-btn.rt-skip { background: var(--accent); color: #002914; border-color: transparent; }
+.rt-btn.rt-skip { background: var(--accent); color: var(--text-on-accent); border-color: transparent; }
 
 /* ============================================================
    RANK CARD + RANK-UP BANNER
@@ -1018,7 +1050,7 @@ html.light .rest-timer { background: rgba(255,255,255,0.96); }
   max-width: 480px;
   margin: 0 auto;
   background: linear-gradient(135deg, var(--accent), var(--accent-soft));
-  color: #002914;
+  color: var(--text-on-accent);
   border-radius: var(--r-md);
   padding: 14px 18px;
   font-weight: 800;
@@ -1041,7 +1073,7 @@ html.light .rest-timer { background: rgba(255,255,255,0.96); }
   text-align: center;
 }
 .goal-seg button .gi { display: block; font-size: 17px; margin-bottom: 3px; }
-.goal-seg button.on { background: var(--accent); color: #002914; border-color: transparent; }
+.goal-seg button.on { background: var(--accent); color: var(--text-on-accent); border-color: transparent; }
 .goal-blurb { font-size: 11px; color: var(--text-muted); text-align: center; }
 
 /* Greeting line on Today */
@@ -1091,7 +1123,7 @@ html.light .rest-timer { background: rgba(255,255,255,0.96); }
   display: inline-block; padding: 4px 9px; border-radius: 6px;
   background: var(--accent-faint); color: var(--accent);
   font-family: var(--font-num); font-weight: 800; font-size: 12px;
-  border: 1px solid rgba(0,224,126,0.25);
+  border: 1px solid rgba(237, 173, 31, 0.25);
 }
 .plate-warn { color: var(--warn); font-weight: 700; font-size: 11px; }
 
@@ -1117,7 +1149,7 @@ html.light .rest-timer { background: rgba(255,255,255,0.96); }
   font-size: 13px; font-weight: 700; color: var(--text-dim);
   transition: all 160ms ease;
 }
-.day-chip.on { background: var(--accent); color: #002914; border-color: transparent; }
+.day-chip.on { background: var(--accent); color: var(--text-on-accent); border-color: transparent; }
 .day-chip.add { color: var(--accent); border-style: dashed; }
 .day-chip:active { transform: scale(0.95); }
 .day-name-input {
@@ -1231,7 +1263,7 @@ html.light .rest-timer { background: rgba(255,255,255,0.96); }
 .onb-field { flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 700; }
 .onb-units { display: inline-flex; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 999px; padding: 3px; height: 54px; align-items: center; }
 .onb-units button { padding: 10px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; color: var(--text-muted); }
-.onb-units button.on { background: var(--accent); color: #002914; }
+.onb-units button.on { background: var(--accent); color: var(--text-on-accent); }
 .goal-cards { display: flex; flex-direction: column; gap: 10px; }
 .goal-card {
   display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
@@ -1310,8 +1342,8 @@ html.light .rest-timer { background: rgba(255,255,255,0.96); }
 .ask-coach-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   padding: 14px 12px; border-radius: var(--r-md);
-  background: linear-gradient(135deg, rgba(0,224,126,0.12), rgba(0,224,126,0.03));
-  border: 1px solid rgba(0,224,126,0.3); color: var(--accent);
+  background: linear-gradient(135deg, rgba(237, 173, 31, 0.12), rgba(237, 173, 31, 0.03));
+  border: 1px solid rgba(237, 173, 31, 0.3); color: var(--accent);
   font-weight: 800; font-size: 14px;
   transition: transform 140ms ease, box-shadow 220ms ease;
 }
@@ -1331,7 +1363,7 @@ html.light .rest-timer { background: rgba(255,255,255,0.96); }
   max-width: 84%; padding: 12px 14px; border-radius: 16px;
   font-size: 14px; line-height: 1.5; white-space: normal;
 }
-.chat-msg.user .bubble { background: var(--accent); color: #002914; border-bottom-right-radius: 5px; font-weight: 600; }
+.chat-msg.user .bubble { background: var(--accent); color: var(--text-on-accent); border-bottom-right-radius: 5px; font-weight: 600; }
 .chat-msg.assistant .bubble { background: var(--bg-elev); border: 1px solid var(--border); color: var(--text); border-bottom-left-radius: 5px; }
 .chat-msg .bubble .typing { color: var(--accent); animation: pulse 1s infinite; }
 .chat-input-row { display: flex; gap: 8px; margin-top: 12px; }
@@ -1398,12 +1430,128 @@ html.light .rest-timer { background: rgba(255,255,255,0.96); }
 /* Subtle mascot */
 .mascot { position: fixed; left: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 210; display: flex; align-items: flex-end; gap: 8px; animation: mascotIn 420ms cubic-bezier(.2,.9,.3,1.3); }
 .mascot.leaving { animation: mascotOut 360ms ease forwards; }
-.mascot svg { filter: drop-shadow(0 6px 16px rgba(0,0,0,0.5)); animation: mascotBob 1.4s ease-in-out infinite; }
+.mascot img { filter: drop-shadow(0 6px 16px rgba(0,0,0,0.5)); animation: mascotBob 1.4s ease-in-out infinite; }
+
+/* ============================================================
+   SHERFIT ONBOARDING — full-screen commitment flow ending in the
+   Sher Contract. Replaces the old bottom-sheet setup wizard.
+   ============================================================ */
+.onb-full {
+  position: fixed; inset: 0; z-index: 300;
+  background: var(--bg-0);
+  display: flex; flex-direction: column;
+  overflow-y: auto;
+  animation: onbIn 260ms var(--ease-out);
+}
+@keyframes onbIn { from { opacity: 0; } to { opacity: 1; } }
+.onb-top { display: flex; align-items: center; gap: 16px; padding: calc(24px + env(safe-area-inset-top)) 20px 8px; }
+.onb-back {
+  width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border-strong);
+  display: grid; place-items: center; flex: none; color: var(--text-dim);
+  background: none; transition: transform 90ms linear;
+}
+.onb-back:active { transform: scale(0.92); }
+.onb-steps { flex: 1; display: flex; gap: 6px; }
+.onb-steps i { flex: 1; height: 4px; border-radius: 999px; background: #2A2A30; transition: background 200ms ease; }
+.onb-steps i.on { background: var(--gold-500); }
+.onb-body { padding: 20px 20px 0; }
+.onb-title {
+  font-family: var(--font-num); font-size: 32px; line-height: 1.05;
+  letter-spacing: 0.01em; text-transform: uppercase; color: var(--text);
+}
+.onb-sub { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--text-dim); }
+.onb-list { display: flex; flex-direction: column; gap: 12px; padding: 20px 20px 0; }
+.onb-opt {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; text-align: left;
+  background: var(--surface-card); border: 2px solid var(--border-subtle);
+  border-radius: var(--r-lg); box-shadow: var(--shadow-card);
+  padding: 18px 20px; color: var(--text);
+  transition: transform 90ms linear, border-color 90ms linear;
+}
+.onb-opt:active { transform: scale(0.97); }
+.onb-opt.on { border-color: var(--gold-500); box-shadow: var(--shadow-card), 0 0 24px var(--gold-glow); }
+.onb-opt .t {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-num); font-size: 20px; text-transform: uppercase;
+  letter-spacing: 0.01em; line-height: 1.05;
+}
+.onb-opt .t svg { color: var(--gold-500); }
+.onb-opt .d { margin-top: 3px; font-size: 13px; color: var(--text-dim); font-family: var(--font); text-transform: none; letter-spacing: 0; }
+.onb-check {
+  width: 24px; height: 24px; border-radius: 50%; background: var(--gold-500);
+  display: grid; place-items: center; flex: none; opacity: 0; transition: opacity 90ms linear;
+}
+.onb-opt.on .onb-check { opacity: 1; }
+.onb-yrs {
+  padding: 5px 12px; border-radius: 999px; background: var(--surface-elevated);
+  border: 1px solid var(--border-strong); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); white-space: nowrap; flex: none;
+}
+.onb-opt.on .onb-yrs { background: var(--gold-500); border-color: var(--gold-500); color: var(--text-on-accent); }
+.onb-days { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 20px 20px 0; }
+.onb-day {
+  background: var(--surface-card); border: 2px solid var(--border-subtle);
+  border-radius: var(--r-lg); box-shadow: var(--shadow-card); padding: 16px 0 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--text);
+  transition: transform 90ms linear, border-color 90ms linear;
+}
+.onb-day:active { transform: scale(0.97); }
+.onb-day.on { border-color: var(--gold-500); box-shadow: var(--shadow-card), 0 0 24px var(--gold-glow); }
+.onb-day .n { font-family: var(--font-num); font-size: 40px; line-height: 1; }
+.onb-day.on .n { color: var(--gold-400); }
+.onb-day .u { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; color: var(--text-muted); text-transform: uppercase; }
+.onb-sheru { display: grid; place-items: center; margin-top: 12px; }
+.onb-sheru img { animation: sheruPop 600ms var(--ease-snap); }
+@keyframes sheruPop { 0% { transform: scale(0.6); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.onb-cap { text-align: center; font-weight: 700; font-size: 14px; min-height: 20px; }
+.onb-foot { margin-top: auto; padding: 20px 20px calc(32px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; }
+.onb-wordmark {
+  text-align: center; font-family: var(--font-num); font-size: 18px;
+  letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold-500);
+}
+.onb-hero {
+  font-family: var(--font-num); font-size: 46px; line-height: 1.05; letter-spacing: 0.01em;
+  text-transform: uppercase; text-align: center; padding: 0 32px; color: var(--text);
+}
+.onb-field {
+  width: 100%; height: 56px; padding: 0 16px; margin-top: 4px;
+  background: var(--surface-sunken); border: 1px solid var(--border-strong);
+  border-radius: var(--r-md); color: var(--text); font-size: 16px; font-family: var(--font);
+}
+.onb-field:focus { outline: none; border-color: var(--gold-500); }
+.onb-field::placeholder { color: var(--text-muted); }
+.onb-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); }
+.onb-unit { display: flex; gap: 8px; margin-top: 10px; }
+.onb-unit button {
+  flex: 1; height: 48px; border-radius: var(--r-md); background: var(--surface-card);
+  border: 1px solid var(--border-strong); color: var(--text-dim);
+  font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.onb-unit button.on { background: var(--gold-500); border-color: var(--gold-500); color: var(--text-on-accent); }
+/* Sher Contract */
+.contract-card {
+  margin: 0 20px; position: relative; z-index: 1;
+  background: var(--surface-card); border: 2px solid var(--gold-500);
+  border-radius: var(--r-lg); padding: 20px;
+  box-shadow: var(--shadow-card), 0 0 24px var(--gold-glow);
+}
+.contract-title {
+  text-align: center; font-family: var(--font-num); font-size: 20px;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-400);
+}
+.contract-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 13px 0; border-bottom: 1px solid var(--border-subtle);
+}
+.contract-row:last-of-type { border-bottom: none; }
+.contract-row .v { font-family: var(--font-num); font-size: 17px; text-transform: uppercase; letter-spacing: 0.01em; }
+.contract-sign { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding-top: 14px; border-top: 1px dashed var(--border-strong); }
 .mascot-bubble { background: var(--card); border: 1px solid var(--border-strong); border-radius: 14px; border-bottom-left-radius: 4px; padding: 10px 14px; font-weight: 800; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); white-space: nowrap; }
 @keyframes mascotIn { from { opacity: 0; transform: translateY(24px) scale(0.8); } to { opacity: 1; transform: none; } }
 @keyframes mascotOut { to { opacity: 0; transform: translateY(20px) scale(0.85); } }
 @keyframes mascotBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-@media (prefers-reduced-motion: reduce) { .mascot svg { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .mascot img { animation: none; } }
 
 /* ============================================================
    PHYSIQUE ANALYSIS (Claude vision)
@@ -1493,7 +1641,7 @@ html.light .rest-timer { background: rgba(255,255,255,0.96); }
 /* ============================================================
    PROACTIVE COACH CARD (Today)
    ============================================================ */
-.coach-card-today { border: 1px solid rgba(0,224,126,0.22); background: linear-gradient(135deg, rgba(0,224,126,0.06), transparent 60%); position: relative; }
+.coach-card-today { border: 1px solid rgba(237, 173, 31, 0.22); background: linear-gradient(135deg, rgba(237, 173, 31, 0.06), transparent 60%); position: relative; }
 .coach-card-head { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .coach-card-head .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); animation: pulse 1.6s infinite; }
 .coach-card-text { font-size: 15px; line-height: 1.5; color: var(--text); font-weight: 500; }
@@ -1524,7 +1672,7 @@ html.light .rest-timer { background: rgba(255,255,255,0.96); }
 .wp-track { display: flex; align-items: center; justify-content: space-between; }
 .wp-node { display: flex; flex-direction: column; align-items: center; gap: 5px; flex: none; }
 .wp-dot { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 800; border: 2px solid var(--border-strong); color: var(--text-muted); background: var(--bg-elev); transition: all 200ms ease; }
-.wp-node.done .wp-dot { background: var(--accent); border-color: transparent; color: #002914; box-shadow: 0 0 12px var(--accent-glow); }
+.wp-node.done .wp-dot { background: var(--accent); border-color: transparent; color: var(--text-on-accent); box-shadow: 0 0 12px var(--accent-glow); }
 .wp-node.today .wp-dot { border-color: var(--accent); color: var(--accent); animation: pulse 1.6s infinite; }
 .wp-node.today .wp-dot::after { content: "•"; }
 .wp-node.future .wp-dot { opacity: 0.5; }
@@ -1698,14 +1846,14 @@ const MUSCLE_META = {
   shoulders:  { tag: "SHO", color: "#FFB23E" },
   biceps:     { tag: "BIC", color: "#B779FF" },
   triceps:    { tag: "TRI", color: "#FF7AB8" },
-  quads:      { tag: "QUA", color: "#00E07E" },
+  quads:      { tag: "QUA", color: "#4FC66A" },
   hamstrings: { tag: "HAM", color: "#2DD4BF" },
   glutes:     { tag: "GLU", color: "#FF8A5C" },
   calves:     { tag: "CAL", color: "#6BD5FF" },
   abs:        { tag: "ABS", color: "#FFD44D" },
 };
 function muscleChip(muscle) {
-  const m = MUSCLE_META[muscle] || { tag: (muscle || "?").slice(0, 3).toUpperCase(), color: "#00E07E" };
+  const m = MUSCLE_META[muscle] || { tag: (muscle || "?").slice(0, 3).toUpperCase(), color: "#EDAD1F" };
   return `<div class="mg-chip" style="--mg:${m.color}">${m.tag}</div>`;
 }
 
@@ -1720,7 +1868,7 @@ function muscleChip(muscle) {
 const GOALS = {
   strength: {
     label: "Strength",
-    icon: "🏋️",
+    icon: "dumbbell",
     blurb: "Heavy loads, low reps, long rest. Built for maximal force.",
     repRange: [3, 6],
     rpe: 8.5,
@@ -1728,7 +1876,7 @@ const GOALS = {
   },
   hypertrophy: {
     label: "Hypertrophy",
-    icon: "💪",
+    icon: "flame",
     blurb: "Moderate reps, controlled tempo. Built for muscle size.",
     repRange: [8, 12],
     rpe: 8,
@@ -1736,7 +1884,7 @@ const GOALS = {
   },
   endurance: {
     label: "Endurance",
-    icon: "🔥",
+    icon: "heart",
     blurb: "High reps, short rest. Built for work capacity & conditioning.",
     repRange: [12, 20],
     rpe: 7,
@@ -1744,6 +1892,21 @@ const GOALS = {
   },
 };
 function activeGoal() { return GOALS[App.state.user.goal] || GOALS.hypertrophy; }
+
+/* Training experience — captured in onboarding, used as context for Sheru's
+   coaching prompts. Copy is from the SherFit onboarding spec. */
+const EXPERIENCE = [
+  { id: "beg",   title: "Beginner",     yrs: "0–1 yrs", desc: "New to the iron." },
+  { id: "inter", title: "Intermediate", yrs: "1–3 yrs", desc: "Consistent. Building." },
+  { id: "adv",   title: "Advanced",     yrs: "3+ yrs",  desc: "Years under the bar." },
+];
+/* Sheru's reaction to your weekly commitment — mood must match the moment. */
+const DAY_META = {
+  3: { mood: "neutral", cap: "Three days. An honest base.", color: "var(--text-dim)" },
+  4: { mood: "proud",   cap: "Four. Discipline shows.",     color: "var(--text)" },
+  5: { mood: "hyped",   cap: "Five. Sheru is fired up.",    color: "var(--gold-400)" },
+  6: { mood: "hyped",   cap: "Six. Full Sher.",             color: "var(--gold-400)" },
+};
 
 /* =============================================================
    2c) RANKS — progression ladder unlocked by completed sessions.
@@ -1909,9 +2072,9 @@ function weeklyVolumeLbs(s) {
 const CONFETTI_COLORS = {
   pr:      ["#FFD400", "#FFA500", "#FFFFFF"],
   levelup: ["#B779FF", "#00E0FF", "#FFFFFF"],
-  daily:   ["#00E07E", "#3BA7FF", "#FFB23E"],
-  workout: ["#00E07E", "#00E0FF", "#FFFFFF"],
-  badge:   ["#FFD400", "#00E07E", "#B779FF"],
+  daily:   ["#EDAD1F", "#5B9DFF", "#4FC66A"],
+  workout: ["#EDAD1F", "#FF5A1F", "#FFFFFF"],
+  badge:   ["#FFD972", "#EDAD1F", "#FF7A3D"],
 };
 function celebrate(kind = "workout") {
   const colors = CONFETTI_COLORS[kind] || CONFETTI_COLORS.workout;
@@ -1928,27 +2091,38 @@ function celebrate(kind = "workout") {
   }
 }
 
-/* Subtle mascot — "Kettle", a minimal kettlebell character. Appears only at
-   big moments (PR, level-up, streak save, perfect day) with a short message,
-   then bounces away. Premium, not a constant on-screen presence. */
-function mascotSVG() {
-  return `<svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
-    <defs><linearGradient id="kbg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent-soft)"/>
-    </linearGradient></defs>
-    <path d="M24 14 a8 8 0 0 1 16 0 v3 h-3 a5 5 0 0 0 -10 0 h-3 z" fill="var(--border-strong)"/>
-    <path d="M32 18 c12 0 19 9 19 22 c0 6 -4 10 -10 10 h-18 c-6 0 -10 -4 -10 -10 c0 -13 7 -22 19 -22 z" fill="url(#kbg)"/>
-    <circle cx="26" cy="36" r="3.2" fill="#002914"/><circle cx="38" cy="36" r="3.2" fill="#002914"/>
-    <circle cx="27" cy="35" r="1" fill="#fff"/><circle cx="39" cy="35" r="1" fill="#fff"/>
-    <path d="M27 43 q5 4 10 0" stroke="#002914" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-  </svg>`;
+/* Sheru — the lion. He is the app's coach and its only character. Four moods;
+   the mood must match the moment (SherFit brand rule). He appears at big
+   beats (PR, level-up, streak save, perfect day) and then leaves — never a
+   permanent on-screen presence.
+   SHERU_MOODS: neutral | proud | hyped | disappointed */
+const SHERU_MOODS = ["neutral", "proud", "hyped", "disappointed"];
+
+/* Lucide glyphs (2px stroke, currentColor) — SherFit uses icons, never emoji.
+   Inlined rather than CDN-loaded so they work offline and in the native shell. */
+const LUCIDE = {
+  camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+  dumbbell: '<path d="M14.4 14.4 9.6 9.6M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l1.767-1.768a2 2 0 1 1 2.829 2.829z"/><path d="m21.5 21.5-1.4-1.4M3.9 3.9 2.5 2.5"/>',
+  flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/>',
+  chart: '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>',
+  heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+};
+function icon(name, size = 18) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+    style="flex:none;vertical-align:-3px">${LUCIDE[name] || ""}</svg>`;
 }
-function showMascot(message) {
+function sheruImg(mood = "proud", size = 60) {
+  const m = SHERU_MOODS.includes(mood) ? mood : "proud";
+  return `<img src="sherfit/sheru/sheru-${m}.svg" width="${size}" height="${size}" alt="Sheru" aria-hidden="true">`;
+}
+function showMascot(message, mood = "proud") {
   const old = document.getElementById("mascot"); if (old) old.remove();
   const el = document.createElement("div");
   el.id = "mascot";
   el.className = "mascot";
-  el.innerHTML = `${mascotSVG()}<div class="mascot-bubble">${escapeHTML(message)}</div>`;
+  el.innerHTML = `${sheruImg(mood)}<div class="mascot-bubble">${escapeHTML(message)}</div>`;
   document.body.appendChild(el);
   setTimeout(() => { el.classList.add("leaving"); setTimeout(() => el.remove(), 400); }, 3200);
 }
@@ -2401,6 +2575,7 @@ function buildSeedState() {
       units: "lbs",               // "lbs" | "kg"
       theme: "dark",              // "dark" | "light"
       goal: "hypertrophy",        // "strength" | "hypertrophy" | "endurance"
+      experience: "inter",        // "beg" | "inter" | "adv" — Sher Contract level, feeds Sheru context
       barWeight: 45,              // barbell weight (canonical lbs) for plate math
       soundOn: true,              // rest-timer completion beep
       apiKey: "",                 // Anthropic API key (BYO) — enables real AI; stored locally only
@@ -2961,7 +3136,8 @@ const App = {
     const u = this.state.user || (this.state.user = {});
     if (!u.goal) u.goal = "hypertrophy";
     if (!u.units) u.units = "lbs";
-    if (!u.theme) u.theme = "dark";
+    u.theme = "dark"; // SherFit is dark-only; force returning light-mode users back
+    if (!u.experience) u.experience = "inter";
     if (typeof u.bodyweight !== "number") u.bodyweight = 180;
     if (typeof u.barWeight !== "number") u.barWeight = 45;
     if (typeof u.soundOn !== "boolean") u.soundOn = true;
@@ -3402,8 +3578,8 @@ const App = {
             <h1>${todayWorkout ? "Workout complete." : "Rest day."}</h1>
             <p class="planned">${stats}</p>
             <div class="hero-actions mt-8">
-              <button class="ask-coach-btn" data-action="open-coach">🧠 AI Coach</button>
-              <button class="ask-coach-btn" data-action="open-physique">📸 Physique</button>
+              <button class="ask-coach-btn" data-action="open-coach">${sheruImg("neutral", 22)} Sheru</button>
+              <button class="ask-coach-btn" data-action="open-physique">${icon("camera")} Physique</button>
             </div>
           </div>
           ${this.renderWeekPath()}
@@ -3447,8 +3623,8 @@ const App = {
             <span class="lbl">${unitLabel()} logged</span>
           </div>
           <div class="hero-actions">
-            <button class="ask-coach-btn" data-action="open-coach">🧠 AI Coach</button>
-            <button class="ask-coach-btn" data-action="open-physique">📸 Physique</button>
+            <button class="ask-coach-btn" data-action="open-coach">${sheruImg("neutral", 22)} Sheru</button>
+            <button class="ask-coach-btn" data-action="open-physique">${icon("camera")} Physique</button>
           </div>
         </div>
         ${this.renderWeekPath()}
@@ -3765,9 +3941,9 @@ const App = {
           ${this.renderHeatInfo()}
           <div class="heat-legend">
             <span><span class="swatch" style="background:#1F1F1F"></span>None</span>
-            <span><span class="swatch" style="background:rgba(0,224,126,0.25)"></span>Low</span>
-            <span><span class="swatch" style="background:rgba(0,224,126,0.55)"></span>Solid</span>
-            <span><span class="swatch" style="background:#00E07E"></span>Optimal</span>
+            <span><span class="swatch" style="background:rgba(237, 173, 31, 0.25)"></span>Low</span>
+            <span><span class="swatch" style="background:rgba(237, 173, 31, 0.55)"></span>Solid</span>
+            <span><span class="swatch" style="background:#4FC66A"></span>Optimal</span>
             <span><span class="swatch" style="background:#FF3366"></span>Over</span>
           </div>
         </div>
@@ -3859,9 +4035,9 @@ const App = {
   // Translate set count into a heatmap color (rules of thumb: 10-20 sets/wk = optimal range for hypertrophy).
   heatColor(sets) {
     if (sets === 0) return "#1F1F1F";
-    if (sets < 6)   return "rgba(0,224,126,0.25)";
-    if (sets < 10)  return "rgba(0,224,126,0.55)";
-    if (sets <= 20) return "#00E07E";
+    if (sets < 6)   return "rgba(237, 173, 31, 0.25)";
+    if (sets < 10)  return "rgba(237, 173, 31, 0.55)";
+    if (sets <= 20) return "#4FC66A";
     return "#FF3366"; // over-trained
   },
 
@@ -4119,7 +4295,7 @@ const App = {
 
     // Goal segmented control
     const goalBtns = Object.entries(GOALS).map(([key, g]) =>
-      `<button data-setting-goal="${key}" class="${u.goal === key ? "on" : ""}"><span class="gi">${g.icon}</span>${g.label}</button>`
+      `<button data-setting-goal="${key}" class="${u.goal === key ? "on" : ""}"><span class="gi">${icon(g.icon, 16)}</span>${g.label}</button>`
     ).join("");
 
     return `
@@ -4223,13 +4399,6 @@ const App = {
             </div>
           </div>
           <div class="setting">
-            <span class="l">Theme</span>
-            <div class="toggle">
-              <button data-setting-theme="dark"  class="${u.theme === "dark"  ? "on" : ""}">DARK</button>
-              <button data-setting-theme="light" class="${u.theme === "light" ? "on" : ""}">LIGHT</button>
-            </div>
-          </div>
-          <div class="setting">
             <span class="l">Rest timer sound</span>
             <div class="toggle">
               <button data-setting-sound="on"  class="${u.soundOn ? "on" : ""}">ON</button>
@@ -4238,12 +4407,12 @@ const App = {
           </div>
         </div>
 
-        <div class="section-label mt-24" style="margin-bottom:10px;">AI Coach (Claude API)</div>
+        <div class="section-label mt-24" style="margin-bottom:10px;">Sheru (Claude API)</div>
         <div class="settings-list">
           <div class="setting stacked">
             <span class="l">Anthropic API key</span>
             <input type="password" data-setting="apikey" value="${escapeHTML(u.apiKey)}" placeholder="sk-ant-…" autocomplete="off" style="width:100%;text-align:left;" />
-            <div class="goal-blurb" style="text-align:left;">${u.apiKey ? "✅ Connected — real AI coach, chat & generator are live." : "Paste a key to unlock the real AI coach, chat, and program generator. Without one, Plates uses its built-in simulated coach."}</div>
+            <div class="goal-blurb" style="text-align:left;">${u.apiKey ? "✅ Connected — Sheru is live — real coaching, chat and program generation." : "Paste a key to give Sheru a real brain — coaching, chat and program generation. Without one he falls back to built-in rules and everything still works."}</div>
             <div class="goal-blurb" style="text-align:left;color:var(--text-muted);">⚠︎ Stored only in this browser. A key in a local web app is visible in dev tools — use a personal key with a spend limit, and don't share this file.</div>
           </div>
           <div class="setting">
@@ -4512,7 +4681,7 @@ const App = {
       {
         key: "goalKey", title: "What's the mission?", sub: "I'll shape rep ranges and rest around this.",
         type: "single",
-        options: Object.entries(GOALS).map(([k, g]) => ({ value: k, label: `${g.icon} ${g.label}`, hint: `${g.repRange[0]}–${g.repRange[1]} reps` })),
+        options: Object.entries(GOALS).map(([k, g]) => ({ value: k, label: g.label, hint: `${g.repRange[0]}–${g.repRange[1]} reps` })),
       },
       {
         key: "days", title: "How many days a week?", sub: "I'll pick the split that fits.",
@@ -4705,73 +4874,143 @@ const App = {
      and goal, then either launches the AI generator or keeps the
      sample program. Seeded demo history stays so Stats look alive.
      =================== */
+  /* SherFit onboarding — a commitment ritual, not a settings form. Seven
+     beats: welcome → mission → level → numbers → commitment → contract →
+     program. Everything Plates needs (name, bodyweight, units, goal) is
+     still captured; experience and days/week are new. */
   startOnboarding() {
     const u = this.state.user;
-    this.onb = { step: 0, draft: { name: "", bodyweight: u.bodyweight, units: u.units, goal: u.goal } };
+    this.onb = {
+      step: 0,
+      draft: {
+        name: "", bodyweight: u.bodyweight, units: u.units, goal: u.goal,
+        experience: u.experience || "inter", days: u.weeklyGoal || 4,
+      },
+    };
     this.renderOnboarding();
   },
   renderOnboarding() {
-    const o = this.onb;
+    const o = this.onb, d = o.draft;
     document.getElementById("onbOverlay")?.remove();
     const overlay = document.createElement("div");
-    overlay.className = "flow-overlay";
+    overlay.className = "onb-full";
     overlay.id = "onbOverlay";
-    let inner;
 
+    const CHECK = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-on-accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>`;
+    const top = (n) => `
+      <div class="onb-top">
+        <button class="onb-back" data-onb-back aria-label="Back">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="onb-steps">${[1,2,3,4,5].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</div>
+      </div>`;
+    const head = (t, s) => `<div class="onb-body"><div class="onb-title">${t}</div><div class="onb-sub">${s}</div></div>`;
+    const cta = (label) => `<div class="onb-foot"><button class="btn btn-primary btn-block" data-onb-next>${label}</button></div>`;
+
+    let inner;
     if (o.step === 0) {
+      // Welcome — the hero beat. Name is captured here so the flow stays short.
       inner = `
-        <div class="onb-logo">Plates</div>
-        <h2 class="flow-q">Welcome 👋</h2>
-        <p class="flow-sub">Progressive overload, handled for you. First — what should I call you?</p>
-        <input class="onb-input" id="onbName" type="text" placeholder="Your name" value="${escapeHTML(o.draft.name)}" maxlength="24" />
-        <div class="flow-actions">
-          <button class="btn btn-primary btn-block" data-onb-next>Let's go</button>
-        </div>`;
+        <div class="onb-wordmark" style="margin-top:calc(56px + env(safe-area-inset-top))">SherFit</div>
+        <div class="onb-sheru" style="margin-top:32px">${sheruImg("proud", 220)}</div>
+        <div class="onb-hero" style="margin-top:28px">Train like<br><span style="color:var(--gold-400)">a Sher.</span></div>
+        <div class="onb-sub" style="text-align:center;padding:0 32px">“Sher” means lion. Act like one.</div>
+        <div class="onb-body" style="padding-top:24px">
+          <label class="onb-label" for="onbName">What should Sheru call you?</label>
+          <input class="onb-field" id="onbName" type="text" placeholder="Your name" value="${escapeHTML(d.name)}" maxlength="24" />
+        </div>
+        ${cta("Get started")}`;
     } else if (o.step === 1) {
       inner = `
-        <div class="flow-coach"><span class="dot"></span>Setup</div>
-        <h2 class="flow-q">Your numbers</h2>
-        <p class="flow-sub">Used for relative-strength and plate math. Change anytime.</p>
-        <div class="onb-row">
-          <label class="onb-field">Bodyweight
-            <input id="onbBw" type="number" value="${o.draft.bodyweight}" />
-          </label>
-          <div class="onb-units">
-            <button class="${o.draft.units === "lbs" ? "on" : ""}" data-onb-units="lbs">LBS</button>
-            <button class="${o.draft.units === "kg" ? "on" : ""}" data-onb-units="kg">KG</button>
+        ${top(1)}
+        ${head("What’s your mission?", "Sheru builds your program around this.")}
+        <div class="onb-list">
+          ${Object.entries(GOALS).map(([k, g]) => `
+            <button class="onb-opt ${d.goal === k ? "on" : ""}" data-onb-goal="${k}">
+              <span>
+                <span class="t">${icon(g.icon, 18)}${g.label}</span>
+                <span class="d">${escapeHTML(g.blurb)}</span>
+              </span>
+              <span class="onb-check">${CHECK}</span>
+            </button>`).join("")}
+        </div>
+        ${cta("Continue")}`;
+    } else if (o.step === 2) {
+      inner = `
+        ${top(2)}
+        ${head("Where are you now?", "Be honest. The program adapts.")}
+        <div class="onb-list">
+          ${EXPERIENCE.map(l => `
+            <button class="onb-opt ${d.experience === l.id ? "on" : ""}" data-onb-exp="${l.id}" style="padding:22px 20px">
+              <span>
+                <span class="t">${l.title}</span>
+                <span class="d">${l.desc}</span>
+              </span>
+              <span class="onb-yrs">${l.yrs}</span>
+            </button>`).join("")}
+        </div>
+        ${cta("Continue")}`;
+    } else if (o.step === 3) {
+      inner = `
+        ${top(3)}
+        ${head("Your numbers.", "Used for plate math and relative strength. Change them anytime.")}
+        <div class="onb-body" style="padding-top:20px">
+          <label class="onb-label" for="onbBw">Bodyweight (${d.units})</label>
+          <input class="onb-field" id="onbBw" type="number" inputmode="decimal" value="${d.bodyweight}" />
+          <div class="onb-unit">
+            <button class="${d.units === "lbs" ? "on" : ""}" data-onb-units="lbs">LBS</button>
+            <button class="${d.units === "kg" ? "on" : ""}" data-onb-units="kg">KG</button>
           </div>
         </div>
-        <div class="flow-actions">
-          <button class="btn" data-onb-back>Back</button>
-          <button class="btn btn-primary" data-onb-next>Next</button>
-        </div>`;
-    } else if (o.step === 2) {
-      const goalCards = Object.entries(GOALS).map(([k, g]) =>
-        `<button class="goal-card ${o.draft.goal === k ? "on" : ""}" data-onb-goal="${k}">
-          <span class="gc-icon">${g.icon}</span>
-          <span class="gc-label">${g.label}</span>
-          <span class="gc-blurb">${escapeHTML(g.blurb)}</span>
-        </button>`
-      ).join("");
+        ${cta("Continue")}`;
+    } else if (o.step === 4) {
+      const m = DAY_META[d.days] || DAY_META[4];
       inner = `
-        <div class="flow-coach"><span class="dot"></span>Setup</div>
-        <h2 class="flow-q">Pick your goal</h2>
-        <p class="flow-sub">This auto-sets your reps, RPE targets and rest timer.</p>
-        <div class="goal-cards">${goalCards}</div>
-        <div class="flow-actions">
-          <button class="btn" data-onb-back>Back</button>
-          <button class="btn btn-primary" data-onb-next>Next</button>
+        ${top(4)}
+        ${head("How many days will you train?", "Pick what you’ll actually keep.")}
+        <div class="onb-days">
+          ${[3,4,5,6].map(n => `
+            <button class="onb-day ${n === d.days ? "on" : ""}" data-onb-days="${n}">
+              <span class="n">${n}</span><span class="u">days / wk</span>
+            </button>`).join("")}
+        </div>
+        <div class="onb-sheru" style="height:180px">${sheruImg(m.mood, 168)}</div>
+        <div class="onb-cap" style="color:${m.color}">${m.cap}</div>
+        ${cta("Continue")}`;
+    } else if (o.step === 5) {
+      const g = GOALS[d.goal] || GOALS.hypertrophy;
+      const l = EXPERIENCE.find(x => x.id === d.experience) || EXPERIENCE[1];
+      const today = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+      inner = `
+        ${top(5)}
+        ${head("Make it official.", "Read it. Mean it.")}
+        <div class="onb-sheru" style="margin-top:18px;margin-bottom:-34px;position:relative;z-index:0">${sheruImg("proud", 150)}</div>
+        <div class="contract-card">
+          <div class="contract-title">Sher Contract</div>
+          <div style="height:1px;background:var(--border-subtle);margin:14px 0 2px"></div>
+          <div class="contract-row"><span class="onb-label">Mission</span><span class="v">${g.label}</span></div>
+          <div class="contract-row"><span class="onb-label">Level</span><span class="v">${l.title} · ${l.yrs}</span></div>
+          <div class="contract-row"><span class="onb-label">Commitment</span><span class="v" style="color:var(--gold-400)">${d.days} days / week</span></div>
+          <div class="contract-sign">
+            ${sheruImg("neutral", 30)}
+            <span style="font-size:11px;color:var(--text-muted)">Witnessed by Sheru · ${today}</span>
+          </div>
+        </div>
+        <div class="onb-foot">
+          <button class="btn btn-primary btn-block" data-onb-next>I’m committed</button>
+          <div style="text-align:center;font-size:12px;color:var(--text-muted)">The Sher holds you to it.</div>
         </div>`;
     } else {
       inner = `
-        <div class="onb-logo">You're set, ${escapeHTML(o.draft.name || "lifter")} 💪</div>
-        <p class="flow-sub">Want me to build a program around your goal, or explore with the sample split?</p>
-        <div class="flow-actions" style="flex-direction:column;">
-          <button class="btn btn-primary btn-block" data-onb-generate>✨ Build my program with AI</button>
+        <div class="onb-sheru" style="margin-top:calc(80px + env(safe-area-inset-top))">${sheruImg("hyped", 200)}</div>
+        <div class="onb-hero" style="margin-top:24px">You’re in,<br><span style="color:var(--gold-400)">${escapeHTML(d.name || "Sher")}.</span></div>
+        <div class="onb-sub" style="text-align:center;padding:0 32px">Sheru can write your split now, or you can start from the sample and edit it.</div>
+        <div class="onb-foot">
+          <button class="btn btn-primary btn-block" data-onb-generate>Build my program</button>
           <button class="btn btn-block" data-onb-sample>Use the sample split</button>
         </div>`;
     }
-    overlay.innerHTML = `<div class="flow-card">${inner}</div>`;
+    overlay.innerHTML = inner;
     document.body.appendChild(overlay);
     this.wireOnboarding(overlay);
   },
@@ -4789,22 +5028,27 @@ const App = {
       o.draft.units = b.dataset.onbUnits; this.renderOnboarding();
     }));
     $$("[data-onb-goal]", overlay).forEach(b => b.addEventListener("click", () => { o.draft.goal = b.dataset.onbGoal; this.renderOnboarding(); }));
+    $$("[data-onb-exp]", overlay).forEach(b => b.addEventListener("click", () => { o.draft.experience = b.dataset.onbExp; this.renderOnboarding(); }));
+    $$("[data-onb-days]", overlay).forEach(b => b.addEventListener("click", () => { o.draft.days = +b.dataset.onbDays; this.renderOnboarding(); }));
     $("[data-onb-generate]", overlay)?.addEventListener("click", () => { this.finishOnboarding(); this.startGenerator(); });
     $("[data-onb-sample]", overlay)?.addEventListener("click", () => { this.finishOnboarding(); });
   },
   finishOnboarding() {
     const o = this.onb, u = this.state.user;
-    u.name = o.draft.name || "Lifter";
+    u.name = o.draft.name || "Sher";
     u.units = o.draft.units;
     // bodyweight entered in the unit shown at the time → convert to canonical lbs.
     u.bodyweight = o.draft.units === "kg" ? Math.round(o.draft.bodyweight * LB_PER_KG) : Math.round(o.draft.bodyweight);
     u.goal = o.draft.goal;
+    u.experience = o.draft.experience;   // feeds Sheru's coaching context
+    u.weeklyGoal = o.draft.days;         // the Sher Contract commitment
+    u.nutrition = defaultNutrition(u.bodyweight, u.goal);
     u.onboarded = true;
     this.onb = null;
     document.getElementById("onbOverlay")?.remove();
-    document.documentElement.classList.toggle("light", u.theme === "light");
     this.saveState();
     this.render();
+    setTimeout(() => showMascot(`${u.weeklyGoal} days a week. Signed.`, "hyped"), 400);
   },
 
   /* ===================
@@ -5187,15 +5431,15 @@ const App = {
     const slot = $('[data-coach-slot]');
     if (slot) {
       if (hasApiKey()) {
-        slot.innerHTML = `<div class="coach"><div class="head"><span class="dot"></span>AI Coach <span class="muted" style="font-weight:600">· thinking…</span></div><div class="body" data-coach-body>${ruleSuggestion}</div></div>`;
+        slot.innerHTML = `<div class="coach"><div class="head"><span class="dot"></span>Sheru <span class="muted" style="font-weight:600">· thinking…</span></div><div class="body" data-coach-body>${ruleSuggestion}</div></div>`;
         this.aiCoachSet(ex, newSet).then(text => {
           const body = $('[data-coach-body]');
           if (body && text) body.innerHTML = text;
           const head = slot.querySelector(".coach .head");
-          if (head) head.innerHTML = `<span class="dot"></span>AI Coach`;
+          if (head) head.innerHTML = `<span class="dot"></span>Sheru`;
         }).catch(() => { /* keep rule-based fallback already shown */ });
       } else {
-        slot.innerHTML = `<div class="coach"><div class="head"><span class="dot"></span>AI Coach</div><div class="body">${ruleSuggestion}</div></div>`;
+        slot.innerHTML = `<div class="coach"><div class="head"><span class="dot"></span>Sheru</div><div class="body">${ruleSuggestion}</div></div>`;
       }
     }
 
@@ -5365,7 +5609,7 @@ const App = {
     if (!hasApiKey()) {
       overlay.innerHTML = `
         <div class="flow-card">
-          <div class="flow-coach"><span class="dot"></span>AI Coach</div>
+          <div class="flow-coach"><span class="dot"></span>Sheru</div>
           <h2 class="flow-q">Connect Claude to chat</h2>
           <p class="flow-sub">Paste your Anthropic API key to talk to a real coach grounded in your training data. Stored locally on this device only.</p>
           <input class="onb-input" id="coachKeyInput" type="password" placeholder="sk-ant-…" />
@@ -5392,7 +5636,7 @@ const App = {
     overlay.innerHTML = `
       <div class="flow-card coach-card">
         <div class="coach-top">
-          <div class="flow-coach" style="margin:0"><span class="dot"></span>AI Coach</div>
+          <div class="flow-coach" style="margin:0"><span class="dot"></span>Sheru</div>
           <button class="mini-btn" data-coach-close>Close</button>
         </div>
         <div class="chat-scroll" id="chatScroll">${empty}${bubbles}</div>
@@ -6418,7 +6662,7 @@ function rpeDesc(v) {
 function spawnConfetti(count = 80) {
   const wrap = document.createElement("div");
   wrap.className = "confetti";
-  const colors = ["#00E07E", "#FFD400", "#FF3366", "#7AF0FF", "#FFFFFF"];
+  const colors = ["#EDAD1F", "#F8C43D", "#FF5A1F", "#FFD972", "#FFFFFF"];
   for (let i = 0; i < count; i++) {
     const piece = document.createElement("i");
     piece.style.left = Math.random() * 100 + "vw";
