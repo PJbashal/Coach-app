@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0E0E10" />
+<title>SherFit — Design System & Onboarding Preview</title>
+
+<!-- The real handoff tokens, unmodified, so this preview can't drift from the spec. -->
+<link rel="stylesheet" href="sherfit/fonts.css" />
+<link rel="stylesheet" href="sherfit/colors.css" />
+<link rel="stylesheet" href="sherfit/typography.css" />
+<link rel="stylesheet" href="sherfit/spacing.css" />
+<link rel="stylesheet" href="sherfit/effects.css" />
+
+<style>
+/* ============================================================
+   PREVIEW SHELL
+   This file is a decision aid, not production code: it renders
+   the SherFit system next to nothing else so the brand can be
+   judged on its own. Plates' index.html is untouched.
+   ============================================================ */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  background: #050506;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--body-line);
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; border: none; background: none; cursor: pointer; }
+
+/* Mode switcher */
+.switcher {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; gap: var(--space-1);
+  padding: var(--space-3);
+  background: rgba(5,5,6,0.86);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  justify-content: center;
+}
+.switcher button {
+  padding: 10px 18px; border-radius: var(--radius-pill);
+  font-size: var(--text-caption); font-weight: var(--weight-bold);
+  letter-spacing: var(--label-tracking); text-transform: uppercase;
+  color: var(--text-secondary); border: 1px solid var(--border-subtle);
+}
+.switcher button.on { background: var(--gold-500); color: var(--text-on-accent); border-color: var(--gold-500); }
+
+/* The 390px device frame (spec's canvas size). Full-bleed on a real phone. */
+.stage { display: flex; justify-content: center; padding: var(--space-6) var(--space-3) var(--space-10); }
+.frame {
+  width: 390px; min-height: 844px;
+  background: var(--bg-0);
+  border: 1px solid var(--border-subtle);
+  border-radius: 28px;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  position: relative;
+}
+@media (max-width: 430px) {
+  .stage { padding: 0; }
+  .frame { width: 100%; min-height: calc(100dvh - 58px); border: none; border-radius: 0; }
+}
+
+/* ---------- Type ---------- */
+.display { font-family: var(--font-display); text-transform: var(--display-transform);
+           letter-spacing: var(--display-tracking); line-height: var(--display-line); font-weight: 400; }
+.h1 { font-size: var(--text-h1); }
+.h2 { font-size: var(--text-h2); }
+.h3 { font-size: var(--text-h3); }
+.hero { font-size: var(--text-hero); font-variant-numeric: tabular-nums; }
+.sub { margin-top: var(--space-2); font-size: 14px; color: var(--text-secondary); }
+.label {
+  font-size: var(--text-caption); font-weight: var(--weight-bold);
+  letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--text-secondary);
+}
+
+/* ---------- Buttons: hard-edge 3D, press collapses the edge ---------- */
+.btn {
+  width: 100%; height: 60px; border-radius: var(--radius-md);
+  font-weight: var(--weight-heavy); font-size: 16px;
+  letter-spacing: var(--label-tracking); text-transform: uppercase;
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--duration-press) linear, transform var(--duration-press) linear;
+  user-select: none;
+}
+.btn-cta { background: var(--orange-500); color: var(--text-on-accent); box-shadow: var(--edge-orange); }
+.btn-cta:hover { background: var(--orange-400); }
+.btn-gold { background: var(--gold-500); color: var(--text-on-accent); box-shadow: var(--edge-gold); }
+.btn-gold:hover { background: var(--gold-400); }
+.btn-neutral { background: var(--surface-elevated); color: var(--text-primary); box-shadow: var(--edge-neutral); border: 1px solid var(--border-strong); }
+.btn:active { transform: translateY(var(--press-depth)); box-shadow: var(--edge-none); }
+.btn[disabled] { opacity: 0.4; pointer-events: none; }
+
+/* ---------- Cards & selectable options ---------- */
+.card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-5);
+}
+.opt {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  width: 100%; text-align: left;
+  background: var(--surface-card);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 18px 20px;
+  transition: transform var(--duration-press) linear, border-color var(--duration-press) linear;
+}
+.opt:active { transform: scale(0.97); }
+.opt.on { border-color: var(--gold-500); box-shadow: var(--shadow-card), var(--glow-gold); }
+.opt-title { font-family: var(--font-display); font-size: 20px; text-transform: uppercase;
+             letter-spacing: var(--display-tracking); line-height: 1.05; }
+.opt-desc { margin-top: 3px; font-size: var(--text-body-sm); color: var(--text-secondary); }
+.check {
+  width: 24px; height: 24px; border-radius: 50%; background: var(--gold-500);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  opacity: 0; transition: opacity var(--duration-press) linear;
+}
+.opt.on .check { opacity: 1; }
+.chip {
+  padding: 5px 12px; border-radius: var(--radius-pill);
+  background: var(--surface-elevated); border: 1px solid var(--border-strong);
+  font-size: var(--text-caption); font-weight: var(--weight-bold);
+  letter-spacing: var(--label-tracking); text-transform: uppercase;
+  color: var(--text-secondary); white-space: nowrap; flex-shrink: 0;
+}
+.opt.on .chip { background: var(--gold-500); border-color: var(--gold-500); color: var(--text-on-accent); }
+
+/* ---------- Onboarding chrome ---------- */
+.topbar { display: flex; align-items: center; gap: var(--space-4); padding: 24px var(--screen-pad) var(--space-2); }
+.backbtn {
+  width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border-strong);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  transition: transform var(--duration-press) linear;
+}
+.backbtn:active { transform: scale(0.92); }
+.stepbar { flex: 1; display: flex; gap: 6px; }
+.stepbar i { flex: 1; height: 4px; border-radius: var(--radius-pill); background: var(--ring-track); }
+.stepbar i.on { background: var(--gold-500); }
+.screen { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.screen-pad { padding: var(--space-5) var(--screen-pad) 0; }
+.footer { margin-top: auto; padding: var(--space-5) var(--screen-pad) calc(32px + env(safe-area-inset-bottom)); }
+.pop { animation: pop var(--duration-pop) var(--ease-snap); }
+@keyframes pop { 0% { transform: scale(0.6); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+
+/* Day grid */
+.daygrid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); padding: var(--space-5) var(--screen-pad) 0; }
+.day {
+  background: var(--surface-card); border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+  padding: 16px 0 12px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  transition: transform var(--duration-press) linear, border-color var(--duration-press) linear;
+}
+.day:active { transform: scale(0.97); }
+.day.on { border-color: var(--gold-500); box-shadow: var(--shadow-card), var(--glow-gold); }
+.day-n { font-family: var(--font-display); font-size: 40px; line-height: 1; }
+.day.on .day-n { color: var(--gold-400); }
+.day-u { font-size: 10px; font-weight: var(--weight-bold); letter-spacing: var(--label-tracking);
+         color: var(--text-muted); text-transform: uppercase; }
+
+/* Contract */
+.contract {
+  margin: 0 var(--screen-pad); position: relative; z-index: 1;
+  background: var(--surface-card); border: 2px solid var(--gold-500);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card), var(--glow-gold);
+  padding: var(--space-5);
+}
+.crow { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+        padding: 13px 0; border-bottom: 1px solid var(--border-subtle); }
+.crow:last-of-type { border-bottom: none; }
+.cval { font-family: var(--font-display); font-size: 17px; text-transform: uppercase;
+        letter-spacing: var(--display-tracking); }
+
+/* ---------- Specimen ---------- */
+.spec { padding: var(--space-6) var(--screen-pad) var(--space-12); }
+.spec section { margin-bottom: var(--space-10); }
+.spec h2 { font-family: var(--font-display); font-size: var(--text-h2); text-transform: uppercase;
+           letter-spacing: var(--display-tracking); margin: 0 0 var(--space-2); }
+.spec .note { font-size: var(--text-body-sm); color: var(--text-muted); margin: 0 0 var(--space-4); }
+.swatches { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-2); }
+.sw { border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); overflow: hidden; }
+.sw .chipc { height: 52px; }
+.sw .meta { padding: 8px 10px; background: var(--surface-card); }
+.sw .n { font-size: var(--text-caption); font-weight: var(--weight-bold); }
+.sw .v { font-size: 10px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.row { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.stack { display: flex; flex-direction: column; gap: var(--space-3); }
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: var(--radius-pill);
+  font-size: var(--text-caption); font-weight: var(--weight-bold);
+  letter-spacing: var(--label-tracking); text-transform: uppercase;
+}
+.badge-gold { background: var(--gold-500); color: var(--text-on-accent); }
+.badge-outline { border: 1px solid var(--border-strong); color: var(--text-secondary); }
+.badge-danger { background: var(--danger); color: #fff; }
+.input {
+  width: 100%; height: 52px; padding: 0 16px;
+  background: var(--surface-sunken); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md); color: var(--text-primary); font-size: var(--text-body);
+}
+.input::placeholder { color: var(--text-muted); }
+.input:focus { outline: none; border-color: var(--gold-500); }
+.sw-toggle { width: 52px; height: 30px; border-radius: var(--radius-pill); background: var(--surface-elevated);
+             border: 1px solid var(--border-strong); position: relative; transition: background 160ms; }
+.sw-toggle i { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%;
+               background: var(--text-muted); transition: transform 160ms var(--ease-out), background 160ms; }
+.sw-toggle.on { background: var(--gold-500); border-color: var(--gold-500); }
+.sw-toggle.on i { transform: translateX(22px); background: var(--text-on-accent); }
+/* Streak flame — drawn shapes, per spec (not an icon glyph) */
+.flame { position: relative; width: 30px; height: 34.5px; filter: drop-shadow(0 0 8px var(--gold-glow)); }
+.flame b, .flame i { position: absolute; display: block; border-radius: 0 50% 50% 50%; transform: rotate(-135deg); }
+.flame b { left: 0; top: 0; width: 30px; height: 30px; background: var(--gold-400); }
+.flame i { left: 7.5px; top: 11.4px; width: 15px; height: 15px; background: var(--orange-400); }
+.flame.out { filter: none; }
+.flame.out b { background: #3C3C44; }
+.flame.out i { background: #55555E; }
+.tabbar {
+  display: flex; height: var(--tabbar-height); border-radius: var(--radius-lg);
+  background: rgba(21,21,24,0.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle); overflow: hidden;
+}
+.tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+       color: var(--tab-inactive); font-size: 10px; font-weight: var(--weight-bold);
+       letter-spacing: var(--label-tracking); text-transform: uppercase;
+       transition: transform var(--duration-press) linear; }
+.tab:active { transform: scale(0.97); }
+.tab.on { color: var(--tab-active); }
+.divider { height: 1px; background: var(--border-subtle); margin: var(--space-4) 0; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="switcher">
+  <button id="tabOnb" class="on" onclick="setMode('onboarding')">Onboarding</button>
+  <button id="tabDs" onclick="setMode('ds')">Design system</button>
+</div>
+
+<div class="stage">
+  <div class="frame">
+    <div id="onboarding" class="screen"></div>
+    <div id="ds" class="spec hidden"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   ONBOARDING — a working implementation of the 5-screen flow
+   from "Onboarding Flow.dc.html". Option data, copy, Sheru moods
+   and captions are taken verbatim from that file's logic block.
+   ============================================================ */
+const SHERU = (mood) => `sherfit/sheru/sheru-${mood}.svg`;
+
+const GOALS = [
+  { id: "muscle",   title: "Build Muscle",         desc: "Hypertrophy focus. Volume and size." },
+  { id: "fat",      title: "Lose Fat",             desc: "Cut hard. Keep the muscle." },
+  { id: "strong",   title: "Get Strong",           desc: "Big lifts. Heavier every month." },
+  { id: "athletic", title: "Athletic Performance", desc: "Speed, power, conditioning." },
+];
+const LEVELS = [
+  { id: "beg",   title: "Beginner",     yrs: "0–1 yrs", desc: "New to the iron." },
+  { id: "inter", title: "Intermediate", yrs: "1–3 yrs", desc: "Consistent. Building." },
+  { id: "adv",   title: "Advanced",     yrs: "3+ yrs",  desc: "Years under the bar." },
+];
+const DAY_META = {
+  3: { mood: "neutral", cap: "Three days. An honest base.", color: "var(--text-secondary)" },
+  4: { mood: "proud",   cap: "Four. Discipline shows.",     color: "var(--text-primary)" },
+  5: { mood: "hyped",   cap: "Five. Sheru is fired up.",    color: "var(--gold-400)" },
+  6: { mood: "hyped",   cap: "Six. Full Sher.",             color: "var(--gold-400)" },
+};
+
+const state = { step: 1, goal: "muscle", level: "inter", days: 5 };
+
+const CHECK = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-on-accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>`;
+const CHEVRON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>`;
+
+const topbar = (stepIdx) => `
+  <div class="topbar">
+    <button class="backbtn" onclick="back()" aria-label="Back">${CHEVRON}</button>
+    <div class="stepbar">${[1,2,3,4].map(i => `<i class="${i <= stepIdx ? "on" : ""}"></i>`).join("")}</div>
+  </div>`;
+
+const cta = (text, onclick) => `
+  <div class="footer"><button class="btn btn-cta" onclick="${onclick}">${text}</button></div>`;
+
+function screenWelcome() {
+  return `
+    <div class="screen">
+      <div class="display" style="text-align:center;margin-top:64px;font-size:18px;letter-spacing:0.28em;color:var(--gold-500)">Sherfit</div>
+      <div style="display:flex;justify-content:center;margin-top:44px">
+        <img class="pop" src="${SHERU("proud")}" alt="Sheru the lion" width="256" height="256">
+      </div>
+      <div class="display" style="margin-top:36px;padding:0 32px;text-align:center;font-size:46px">
+        Train like<br><span style="color:var(--gold-400)">a Sher.</span>
+      </div>
+      <div class="sub" style="text-align:center;padding:0 32px">“Sher” means lion. Act like one.</div>
+      ${cta("Get started", "go(2)")}
+    </div>`;
+}
+
+function screenGoal() {
+  return `
+    <div class="screen">
+      ${topbar(1)}
+      <div class="screen-pad">
+        <div class="display h1">What’s your mission?</div>
+        <div class="sub">Sheru builds your program around this.</div>
+      </div>
+      <div class="stack" style="padding:var(--space-5) var(--screen-pad) 0">
+        ${GOALS.map(g => `
+          <button class="opt ${g.id === state.goal ? "on" : ""}" onclick="pick('goal','${g.id}')">
+            <span>
+              <span class="opt-title" style="display:block">${g.title}</span>
+              <span class="opt-desc" style="display:block">${g.desc}</span>
+            </span>
+            <span class="check">${CHECK}</span>
+          </button>`).join("")}
+      </div>
+      ${cta("Continue", "go(3)")}
+    </div>`;
+}
+
+function screenLevel() {
+  return `
+    <div class="screen">
+      ${topbar(2)}
+      <div class="screen-pad">
+        <div class="display h1">Where are you now?</div>
+        <div class="sub">Be honest. The program adapts.</div>
+      </div>
+      <div class="stack" style="padding:var(--space-5) var(--screen-pad) 0">
+        ${LEVELS.map(l => `
+          <button class="opt ${l.id === state.level ? "on" : ""}" onclick="pick('level','${l.id}')" style="padding:22px 20px">
+            <span>
+              <span class="opt-title" style="display:block">${l.title}</span>
+              <span class="opt-desc" style="display:block">${l.desc}</span>
+            </span>
+            <span class="chip">${l.yrs}</span>
+          </button>`).join("")}
+      </div>
+      ${cta("Continue", "go(4)")}
+    </div>`;
+}
+
+function screenDays() {
+  const m = DAY_META[state.days];
+  return `
+    <div class="screen">
+      ${topbar(3)}
+      <div class="screen-pad">
+        <div class="display h1">How many days will you train?</div>
+        <div class="sub">Pick what you’ll actually keep.</div>
+      </div>
+      <div class="daygrid">
+        ${[3,4,5,6].map(n => `
+          <button class="day ${n === state.days ? "on" : ""}" onclick="pick('days',${n})">
+            <span class="day-n">${n}</span>
+            <span class="day-u">days / wk</span>
+          </button>`).join("")}
+      </div>
+      <div style="height:196px;display:flex;align-items:center;justify-content:center;margin-top:12px">
+        <img class="pop" key="${state.days}" src="${SHERU(m.mood)}" alt="Sheru ${m.mood}" width="184" height="184">
+      </div>
+      <div style="text-align:center;font-weight:var(--weight-bold);font-size:14px;min-height:20px;color:${m.color}">${m.cap}</div>
+      ${cta("Continue", "go(5)")}
+    </div>`;
+}
+
+function screenContract() {
+  const g = GOALS.find(x => x.id === state.goal);
+  const l = LEVELS.find(x => x.id === state.level);
+  const today = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+  return `
+    <div class="screen">
+      ${topbar(4)}
+      <div class="screen-pad">
+        <div class="display h1">Make it official.</div>
+        <div class="sub">Read it. Mean it.</div>
+      </div>
+      <div style="display:flex;justify-content:center;margin-top:18px;margin-bottom:-34px;position:relative;z-index:0">
+        <img src="${SHERU("proud")}" alt="Sheru presents your contract" width="150" height="150">
+      </div>
+      <div class="contract">
+        <div class="display" style="text-align:center;font-size:20px;letter-spacing:var(--label-tracking);color:var(--gold-400)">Sher Contract</div>
+        <div class="divider" style="margin:14px 0 2px"></div>
+        <div class="crow"><span class="label">Mission</span><span class="cval">${g.title}</span></div>
+        <div class="crow"><span class="label">Level</span><span class="cval">${l.title} · ${l.yrs}</span></div>
+        <div class="crow"><span class="label">Commitment</span><span class="cval" style="color:var(--gold-400)">${state.days} days / week</span></div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:14px;border-top:1px dashed var(--border-strong)">
+          <img src="${SHERU("neutral")}" alt="" width="30" height="30">
+          <span style="font-size:var(--text-caption);color:var(--text-muted)">Witnessed by Sheru · ${today}</span>
+        </div>
+      </div>
+      <div class="footer" style="display:flex;flex-direction:column;gap:12px;padding-bottom:calc(24px + env(safe-area-inset-bottom))">
+        <button class="btn btn-cta" onclick="go(6)">I’m committed</button>
+        <div style="text-align:center;font-size:12px;color:var(--text-muted)">The Sher holds you to it.</div>
+      </div>
+    </div>`;
+}
+
+/* Added by me — the handoff ends at the contract, but a flow needs a landing
+   beat. Marked clearly so it isn't mistaken for spec. */
+function screenDone() {
+  return `
+    <div class="screen">
+      <div style="display:flex;justify-content:center;margin-top:96px">
+        <img class="pop" src="${SHERU("hyped")}" alt="Sheru hyped" width="220" height="220">
+      </div>
+      <div class="display h1" style="text-align:center;margin-top:24px;padding:0 32px">You’re in.</div>
+      <div class="sub" style="text-align:center;padding:0 40px">Day one starts now. Show up.</div>
+      <div class="footer">
+        <button class="btn btn-neutral" onclick="restart()">Run it again</button>
+        <div style="text-align:center;font-size:12px;color:var(--text-muted);margin-top:12px">Not in the handoff — added to close the loop.</div>
+      </div>
+    </div>`;
+}
+
+const SCREENS = [screenWelcome, screenGoal, screenLevel, screenDays, screenContract, screenDone];
+function renderOnboarding() {
+  document.getElementById("onboarding").innerHTML = SCREENS[state.step - 1]();
+}
+function go(step) { state.step = step; renderOnboarding(); }
+function back() { if (state.step > 1) go(state.step - 1); }
+function restart() { state.step = 1; renderOnboarding(); }
+function pick(key, val) { state[key] = val; renderOnboarding(); }
+
+/* ============================================================
+   DESIGN SYSTEM SPECIMEN
+   ============================================================ */
+const COLORS = [
+  ["--bg-0", "#0E0E10"], ["--bg-1", "#151518"],
+  ["--surface-card", "#1B1B1F"], ["--surface-elevated", "#232328"],
+  ["--gold-500", "#EDAD1F"], ["--gold-400", "#F8C43D"],
+  ["--gold-600", "#C4880F"], ["--orange-500", "#FF5A1F"],
+  ["--orange-600", "#D6420C"], ["--orange-400", "#FF7A3D"],
+  ["--success", "#4FC66A"], ["--danger", "#F2545B"],
+  ["--text-primary", "#F7F6F2"], ["--text-secondary", "#A3A3AC"],
+];
+
+function ring(pct, color, label, val) {
+  const size = 96, sw = 10, r = (size - sw) / 2, c = 2 * Math.PI * r;
+  return `
+    <div style="position:relative;width:${size}px;height:${size}px;flex-shrink:0">
+      <svg width="${size}" height="${size}" style="transform:rotate(-90deg)">
+        <circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="var(--ring-track)" stroke-width="${sw}" fill="none"/>
+        <circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="${color}" stroke-width="${sw}" fill="none"
+                stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - pct)}"
+                style="transition:stroke-dashoffset 600ms var(--ease-out)"/>
+      </svg>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+        <span class="display" style="font-size:22px">${val}</span>
+        <span style="font-size:9px;font-weight:700;letter-spacing:var(--label-tracking);color:var(--text-muted);text-transform:uppercase">${label}</span>
+      </div>
+    </div>`;
+}
+
+function renderDS() {
+  document.getElementById("ds").innerHTML = `
+    <section>
+      <h2>Brand</h2>
+      <p class="note">Sheru — four moods. The mood must match the moment.</p>
+      <div class="row" style="justify-content:space-between">
+        ${["neutral","proud","hyped","disappointed"].map(m => `
+          <div style="text-align:center">
+            <img src="${SHERU(m)}" alt="Sheru ${m}" width="72" height="72">
+            <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em">${m}</div>
+          </div>`).join("")}
+      </div>
+      <div class="row" style="margin-top:var(--space-5);gap:var(--space-4)">
+        <img src="sherfit/brand/app-icon.svg" alt="SherFit app icon" width="64" height="64" style="border-radius:14px">
+        <img src="sherfit/brand/sherfit-wordmark-gold.png" alt="SHERFIT wordmark" style="height:26px">
+      </div>
+    </section>
+
+    <section>
+      <h2>Color</h2>
+      <p class="note">Gold = lion, streaks, premium. Orange = CTAs only, one per screen.</p>
+      <div class="swatches">
+        ${COLORS.map(([n, v]) => `
+          <div class="sw">
+            <div class="chipc" style="background:var(${n})"></div>
+            <div class="meta"><div class="n">${n.replace("--","")}</div><div class="v">${v}</div></div>
+          </div>`).join("")}
+      </div>
+    </section>
+
+    <section>
+      <h2>Type</h2>
+      <p class="note">Anton for display — always uppercase. Archivo for body.</p>
+      <div class="hero display">128 KG</div>
+      <div class="display h1">Screen title</div>
+      <div class="display h2">Section title</div>
+      <div class="display h3">Card title</div>
+      <div style="margin-top:var(--space-3)">Body 15px — Archivo. Numbers are heroes; praise is earned, never inflated.</div>
+      <div style="font-size:var(--text-body-sm);color:var(--text-secondary)">Body small 13px — secondary detail.</div>
+      <div class="label" style="margin-top:8px">Label · 11px uppercase</div>
+    </section>
+
+    <section>
+      <h2>Buttons</h2>
+      <p class="note">4px hard bottom edge; press translates down and removes it. Tap to feel it.</p>
+      <div class="stack">
+        <button class="btn btn-cta">Start workout</button>
+        <button class="btn btn-gold">Join Sher Club</button>
+        <button class="btn btn-neutral">Secondary</button>
+        <button class="btn btn-cta" disabled>Disabled</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selection</h2>
+      <div class="stack">
+        <button class="opt on" onclick="this.classList.toggle('on')">
+          <span><span class="opt-title" style="display:block">Selected</span>
+          <span class="opt-desc" style="display:block">2px gold border plus glow</span></span>
+          <span class="check">${CHECK}</span>
+        </button>
+        <button class="opt" onclick="this.classList.toggle('on')">
+          <span><span class="opt-title" style="display:block">Unselected</span>
+          <span class="opt-desc" style="display:block">Subtle border, ambient shadow</span></span>
+          <span class="check">${CHECK}</span>
+        </button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Cards &amp; badges</h2>
+      <div class="card">
+        <div class="display h3">Push Day</div>
+        <div class="sub" style="margin-top:4px">Chest · Shoulders · Triceps</div>
+        <div class="row" style="margin-top:var(--space-4)">
+          <span class="badge badge-gold">Sher Club</span>
+          <span class="badge badge-outline">Week 4</span>
+          <span class="badge badge-danger">Missed</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Fitness</h2>
+      <p class="note">Progress rings animate over 600ms. The streak flame is drawn, not an icon.</p>
+      <div class="row" style="justify-content:space-around">
+        ${ring(0.72, "var(--gold-500)", "volume", "72%")}
+        ${ring(0.4, "var(--orange-500)", "sets", "8/20")}
+      </div>
+      <div class="row" style="margin-top:var(--space-5);gap:var(--space-6)">
+        <span class="row" style="gap:8px"><span class="flame"><b></b><i></i></span><span class="display" style="font-size:22px;color:var(--gold-400)">12</span></span>
+        <span class="row" style="gap:8px"><span class="flame out"><b></b><i></i></span><span class="display" style="font-size:22px;color:var(--text-muted)">0</span></span>
+      </div>
+      <div class="row" style="margin-top:var(--space-5);gap:var(--space-8)">
+        <div><div class="hero display" style="font-size:32px">1,240</div><div class="label">kg volume</div></div>
+        <div><div class="hero display" style="font-size:32px">100</div><div class="label">kg bench PR</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Inputs</h2>
+      <div class="stack">
+        <input class="input" placeholder="Bodyweight (kg)">
+        <div class="row" style="justify-content:space-between">
+          <span>Rest timer sound</span>
+          <button class="sw-toggle on" onclick="this.classList.toggle('on')"><i></i></button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tab bar</h2>
+      <p class="note">The only translucent surface in the system.</p>
+      <div class="tabbar">
+        ${[["Home",1],["Train",0],["Progress",0],["Sher Club",0]].map(([t, on]) => `
+          <button class="tab ${on ? "on" : ""}">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+            <span>${t}</span>
+          </button>`).join("")}
+      </div>
+    </section>
+  `;
+}
+
+function setMode(mode) {
+  const onb = mode === "onboarding";
+  document.getElementById("onboarding").classList.toggle("hidden", !onb);
+  document.getElementById("ds").classList.toggle("hidden", onb);
+  document.getElementById("tabOnb").classList.toggle("on", onb);
+  document.getElementById("tabDs").classList.toggle("on", !onb);
+  window.scrollTo(0, 0);
+}
+
+renderOnboarding();
+renderDS();
+</script>
+</body>
+</html>

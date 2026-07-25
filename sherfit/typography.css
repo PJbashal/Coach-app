@@ -1,0 +1,29 @@
+:root {
+  --font-display: "Anton", "Arial Narrow", sans-serif;      /* headers, stats, numerals */
+  --font-body: "Archivo", "Helvetica Neue", sans-serif;      /* everything else */
+
+  /* Display scale — Anton is single-weight (400); size + tracking do the work */
+  --text-hero: 44px;        /* big stat / hero number */
+  --text-h1: 32px;          /* screen title */
+  --text-h2: 24px;          /* section title */
+  --text-h3: 18px;          /* card title */
+  --display-tracking: 0.01em;
+  --display-transform: uppercase;
+  --display-line: 1.05;
+
+  /* Body scale */
+  --text-body: 15px;
+  --text-body-sm: 13px;
+  --text-caption: 11px;
+  --body-line: 1.5;
+
+  /* Weights (Archivo) */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-heavy: 800;
+
+  /* Labels (buttons, tabs, badges) */
+  --label-tracking: 0.06em;
+}

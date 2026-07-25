@@ -16,6 +16,11 @@
 !icons/
 !icons/*.png
 
+# --- SherFit design-system preview (evaluation only, not wired into the app) ---
+!sherfit-preview.html
+!sherfit/
+!sherfit/**
+
 # --- Build scripts (allow the dir, then only the listed files) ---
 !scripts/
 scripts/*

@@ -1,0 +1,44 @@
+:root {
+  /* ---- Base (dark mode only) ---- */
+  --bg-0: #0E0E10;            /* app background */
+  --bg-1: #151518;            /* raised background / section */
+  --surface-card: #1B1B1F;    /* default card */
+  --surface-elevated: #232328;/* modals, sheets, popovers */
+  --surface-sunken: #0A0A0C;  /* wells, input backgrounds */
+  --border-subtle: #26262C;
+  --border-strong: #34343C;
+
+  /* ---- Text ---- */
+  --text-primary: #F7F6F2;
+  --text-secondary: #A3A3AC;
+  --text-muted: #66666F;
+  --text-on-accent: #171204;  /* dark text on gold/orange fills */
+
+  /* ---- Gold / amber — the lion, streaks, premium ---- */
+  --gold-300: #FFD972;
+  --gold-400: #F8C43D;
+  --gold-500: #EDAD1F;        /* primary gold */
+  --gold-600: #C4880F;        /* pressed edge / depth */
+  --gold-700: #8F6209;
+  --gold-glow: rgba(237, 173, 31, 0.18);
+
+  /* ---- Electric orange — CTAs, energy ---- */
+  --orange-400: #FF7A3D;
+  --orange-500: #FF5A1F;      /* primary CTA */
+  --orange-600: #D6420C;      /* pressed edge / depth */
+  --orange-glow: rgba(255, 90, 31, 0.20);
+
+  /* ---- Semantic ---- */
+  --success: #4FC66A;
+  --success-deep: #2E9445;
+  --danger: #F2545B;
+  --danger-deep: #C03038;
+
+  /* ---- Aliases ---- */
+  --accent-primary: var(--gold-500);
+  --accent-cta: var(--orange-500);
+  --streak-flame: var(--gold-400);
+  --ring-track: #2A2A30;
+  --tab-active: var(--gold-500);
+  --tab-inactive: #5C5C66;
+}

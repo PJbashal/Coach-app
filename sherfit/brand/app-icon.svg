@@ -1,0 +1,29 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SherFit app icon — simplified Sheru head">
+  <rect width="1024" height="1024" fill="#0E0E10"></rect>
+  
+  <g fill="#EDAD1F">
+    <circle cx="841.4" cy="626.3" r="148"></circle>
+    <circle cx="753.1" cy="779.1" r="112"></circle>
+    <circle cx="600.3" cy="867.4" r="148"></circle>
+    <circle cx="423.7" cy="867.4" r="112"></circle>
+    <circle cx="270.9" cy="779.1" r="148"></circle>
+    <circle cx="182.6" cy="626.3" r="112"></circle>
+    <circle cx="182.6" cy="449.7" r="148"></circle>
+    <circle cx="270.9" cy="296.9" r="112"></circle>
+    <circle cx="423.7" cy="208.6" r="148"></circle>
+    <circle cx="600.3" cy="208.6" r="112"></circle>
+    <circle cx="753.1" cy="296.9" r="148"></circle>
+    <circle cx="841.4" cy="449.7" r="112"></circle>
+    <circle cx="512" cy="538" r="367"></circle>
+  </g>
+  
+  <circle cx="512" cy="552" r="282" fill="#0E0E10"></circle>
+  
+  <g fill="#EDAD1F">
+    <rect x="362" y="383" width="104" height="30" rx="15" transform="rotate(7 414 398)"></rect>
+    <rect x="558" y="383" width="104" height="30" rx="15" transform="rotate(-7 610 398)"></rect>
+    <circle cx="414" cy="502" r="42"></circle>
+    <circle cx="610" cy="502" r="42"></circle>
+    <path d="M454 632 h116 c24 0 37 26 21 44 l-58 62 c-11 12 -31 12 -42 0 l-58 -62 c-16 -18 -3 -44 21 -44 z"></path>
+  </g>
+</svg>

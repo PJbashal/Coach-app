@@ -1,0 +1,24 @@
+:root {
+  /* 4px base grid */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Radii — chunky, friendly-but-disciplined */
+  --radius-sm: 10px;   /* badges, chips */
+  --radius-md: 14px;   /* buttons, inputs */
+  --radius-lg: 18px;   /* cards */
+  --radius-xl: 24px;   /* sheets, hero cards */
+  --radius-pill: 999px;
+
+  /* Layout */
+  --screen-pad: 20px;      /* horizontal screen padding */
+  --tabbar-height: 76px;
+  --hit-target: 44px;      /* minimum touch target */
+}
