@@ -16,6 +16,10 @@
 !icons/
 !icons/*.png
 
+# --- Before/after comparison (decision aid; delete once decided) ---
+!compare.html
+!compare-before.html
+
 # --- SherFit design-system preview (evaluation only, not wired into the app) ---
 !sherfit-preview.html
 !sherfit/

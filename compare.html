@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#111114" />
+<title>Before / After — pick a direction</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: #111114; color: #F2F2F4;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; }
+
+  header { padding: 10px 12px calc(10px); border-bottom: 1px solid #2A2A31; background: #17171B; }
+  .switch { display: flex; gap: 6px; }
+  .switch button {
+    flex: 1; padding: 11px 8px; border-radius: 11px; border: 1px solid #33333C;
+    background: #202027; color: #A6A6B0; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.02em; cursor: pointer; transition: all 120ms;
+  }
+  .switch button .sub { display: block; font-size: 10px; font-weight: 600; opacity: 0.7; margin-top: 2px; }
+  .switch button.on[data-k="before"] { background: #0E1116; color: #00E07E; border-color: #00E07E; }
+  .switch button.on[data-k="after"]  { background: #0E0E10; color: #EDAD1F; border-color: #EDAD1F; }
+  .switch button.on[data-k="both"]   { background: #26262E; color: #F2F2F4; border-color: #55555F; }
+
+  .stage { flex: 1; display: flex; min-height: 0; }
+  .pane { flex: 1; min-width: 0; display: flex; flex-direction: column; border-right: 1px solid #2A2A31; }
+  .pane:last-child { border-right: none; }
+  .pane .tag {
+    padding: 6px 10px; font-size: 10px; font-weight: 800; letter-spacing: 0.1em;
+    text-transform: uppercase; background: #17171B; border-bottom: 1px solid #2A2A31;
+  }
+  .pane[data-k="before"] .tag { color: #00E07E; }
+  .pane[data-k="after"] .tag { color: #EDAD1F; }
+  iframe { flex: 1; width: 100%; border: none; background: #0E0E10; }
+  .hide { display: none !important; }
+
+  footer { padding: 9px 12px calc(9px + env(safe-area-inset-bottom)); border-top: 1px solid #2A2A31;
+           background: #17171B; font-size: 11px; color: #7A7A85; text-align: center; line-height: 1.45; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="switch">
+    <button data-k="before" onclick="pick('before')">Plates<span class="sub">before · emerald</span></button>
+    <button data-k="after" class="on" onclick="pick('after')">SherFit<span class="sub">now · gold</span></button>
+    <button data-k="both" onclick="pick('both')">Both<span class="sub">side by side</span></button>
+  </div>
+</header>
+
+<div class="stage">
+  <div class="pane hide" data-k="before"><div class="tag">Before — Plates</div><iframe id="fBefore" title="Plates, before"></iframe></div>
+  <div class="pane" data-k="after"><div class="tag">Now — SherFit</div><iframe id="fAfter" title="SherFit, now"></iframe></div>
+</div>
+
+<footer>Both show the same workout data. Tapping around in “before” can’t change your real app — it reads an isolated copy.</footer>
+
+<script>
+// Load lazily so the first paint is instant on a phone.
+const SRC = { before: "compare-before.html", after: "index.html" };
+const loaded = {};
+function ensure(k) {
+  if (loaded[k]) return;
+  document.getElementById(k === "before" ? "fBefore" : "fAfter").src = SRC[k];
+  loaded[k] = true;
+}
+function pick(mode) {
+  const show = mode === "both" ? ["before", "after"] : [mode];
+  for (const k of ["before", "after"]) {
+    document.querySelector(`.pane[data-k="${k}"]`).classList.toggle("hide", !show.includes(k));
+    if (show.includes(k)) ensure(k);
+  }
+  document.querySelectorAll(".switch button").forEach(b => b.classList.toggle("on", b.dataset.k === mode));
+}
+ensure("after");
+</script>
+</body>
+</html>
