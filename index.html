@@ -1914,15 +1914,15 @@ const DAY_META = {
    threshold triggers a rank-up celebration. Add tiers freely.
    ============================================================= */
 const RANKS = [
-  { name: "Beginner Lifter", min: 0,    icon: "🌱" },
-  { name: "Lifter",          min: 120,  icon: "🏋️" },
-  { name: "Senior Lifter",   min: 300,  icon: "💪" },
-  { name: "Gym Bro",         min: 560,  icon: "🦍" },
-  { name: "Advanced Lifter", min: 920,  icon: "⚡" },
-  { name: "Coach",           min: 1450, icon: "🧠" },
-  { name: "Elite",           min: 2200, icon: "🔥" },
-  { name: "Veteran",         min: 3200, icon: "🏛️" },
-  { name: "Legend",          min: 4500, icon: "👑" },
+  { name: "Beginner Lifter", min: 0,    icon: "sprout" },
+  { name: "Lifter",          min: 120,  icon: "dumbbell" },
+  { name: "Senior Lifter",   min: 300,  icon: "flame" },
+  { name: "Gym Bro",         min: 560,  icon: "shield" },
+  { name: "Advanced Lifter", min: 920,  icon: "zap" },
+  { name: "Coach",           min: 1450, icon: "target" },
+  { name: "Elite",           min: 2200, icon: "star" },
+  { name: "Veteran",         min: 3200, icon: "medal" },
+  { name: "Legend",          min: 4500, icon: "crown" },
 ];
 // Map a rank-points (rp) total to its tier + the next tier (for progress bars).
 function rankForPoints(rp) {
@@ -2041,21 +2041,21 @@ function levelInfo(totalXp) {
 /* Badge catalog — each is a pure predicate over state, recomputed on every
    game event. New unlocks are celebrated; seed-satisfied ones unlock silently. */
 const BADGES = [
-  { id: "first_workout", icon: "🎯", name: "First Session",   desc: "Log your first workout",        test: (s) => s.user.totalCompleted >= 1 },
-  { id: "workouts_10",   icon: "🥉", name: "Getting Going",    desc: "10 workouts done",              test: (s) => s.user.totalCompleted >= 10 },
-  { id: "workouts_50",   icon: "🥈", name: "Committed",        desc: "50 workouts done",              test: (s) => s.user.totalCompleted >= 50 },
-  { id: "workouts_100",  icon: "🥇", name: "Centurion",        desc: "100 workouts done",             test: (s) => s.user.totalCompleted >= 100 },
-  { id: "streak_7",      icon: "🔥", name: "Week Warrior",     desc: "7-day streak",                  test: (s) => Math.max(s.user.currentStreak, s.user.longestStreak) >= 7 },
-  { id: "streak_30",     icon: "🌋", name: "On Fire",          desc: "30-day streak",                 test: (s) => s.user.longestStreak >= 30 },
-  { id: "first_pr",      icon: "⚡", name: "Personal Best",    desc: "Set your first PR",             test: (s) => Object.keys(s.prs).length >= 1 },
-  { id: "pr_10",         icon: "💥", name: "Record Breaker",   desc: "PRs on 10 different lifts",     test: (s) => Object.keys(s.prs).length >= 10 },
-  { id: "level_5",       icon: "✨", name: "Level 5",          desc: "Reach level 5",                 test: (s) => levelInfo(s.user.xp).level >= 5 },
-  { id: "level_10",      icon: "💫", name: "Level 10",         desc: "Reach level 10",                test: (s) => levelInfo(s.user.xp).level >= 10 },
-  { id: "level_20",      icon: "🌟", name: "Level 20",         desc: "Reach level 20",                test: (s) => levelInfo(s.user.xp).level >= 20 },
-  { id: "vol_10k",       icon: "🏋️", name: "10K Week",         desc: "10,000 lb in a week",           test: (s) => weeklyVolumeLbs(s) >= 10000 },
-  { id: "vol_50k",       icon: "🐘", name: "50K Week",         desc: "50,000 lb in a week",           test: (s) => weeklyVolumeLbs(s) >= 50000 },
-  { id: "daily_all",     icon: "✅", name: "Perfect Day",      desc: "Close all 3 daily rings",       test: (s) => s.daily && s.daily.allClosed },
-  { id: "hydrated",      icon: "💧", name: "Hydrated",         desc: "Hit your water goal",           test: (s) => s.daily && s.daily.water >= DAILY_TARGETS.water },
+  { id: "first_workout", icon: "target", name: "First Session",   desc: "Log your first workout",        test: (s) => s.user.totalCompleted >= 1 },
+  { id: "workouts_10",   icon: "medal", name: "Getting Going",    desc: "10 workouts done",              test: (s) => s.user.totalCompleted >= 10 },
+  { id: "workouts_50",   icon: "medal", name: "Committed",        desc: "50 workouts done",              test: (s) => s.user.totalCompleted >= 50 },
+  { id: "workouts_100",  icon: "trophy", name: "Centurion",        desc: "100 workouts done",             test: (s) => s.user.totalCompleted >= 100 },
+  { id: "streak_7",      icon: "flame", name: "Week Warrior",     desc: "7-day streak",                  test: (s) => Math.max(s.user.currentStreak, s.user.longestStreak) >= 7 },
+  { id: "streak_30",     icon: "flame", name: "On Fire",          desc: "30-day streak",                 test: (s) => s.user.longestStreak >= 30 },
+  { id: "first_pr",      icon: "zap", name: "Personal Best",    desc: "Set your first PR",             test: (s) => Object.keys(s.prs).length >= 1 },
+  { id: "pr_10",         icon: "zap", name: "Record Breaker",   desc: "PRs on 10 different lifts",     test: (s) => Object.keys(s.prs).length >= 10 },
+  { id: "level_5",       icon: "star", name: "Level 5",          desc: "Reach level 5",                 test: (s) => levelInfo(s.user.xp).level >= 5 },
+  { id: "level_10",      icon: "star", name: "Level 10",         desc: "Reach level 10",                test: (s) => levelInfo(s.user.xp).level >= 10 },
+  { id: "level_20",      icon: "crown", name: "Level 20",         desc: "Reach level 20",                test: (s) => levelInfo(s.user.xp).level >= 20 },
+  { id: "vol_10k",       icon: "dumbbell", name: "10K Week",         desc: "10,000 lb in a week",           test: (s) => weeklyVolumeLbs(s) >= 10000 },
+  { id: "vol_50k",       icon: "dumbbell", name: "50K Week",         desc: "50,000 lb in a week",           test: (s) => weeklyVolumeLbs(s) >= 50000 },
+  { id: "daily_all",     icon: "check", name: "Perfect Day",      desc: "Close all 3 daily rings",       test: (s) => s.daily && s.daily.allClosed },
+  { id: "hydrated",      icon: "droplet", name: "Hydrated",         desc: "Hit your water goal",           test: (s) => s.daily && s.daily.water >= DAILY_TARGETS.water },
 ];
 const DAILY_TARGETS = { water: 8, meals: 3 }; // cups of water, meals logged
 // Total working-set volume (lbs) over the last 7 days — for volume badges.
@@ -2106,6 +2106,24 @@ const LUCIDE = {
   flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
   trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/>',
   chart: '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>',
+  sprout: '<path d="M7 20h10M10 20c5.5-2.5.8-6.4 3-10M9.9 14.1C7.5 15 5 13.5 4 11c2.6-1 5.2.4 6 3M14.1 12.1c1.5-2.4 4.5-3 6.9-1.5-1 2.5-3.5 4-6 3"/>',
+  shield: '<path d="M20 13c0 5-3.5 7.5-7.7 8.9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1 1 0 0 1 1.5 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/>',
+  zap: '<path d="M4 14h7l-2 8 11-12h-7l2-8z"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  star: '<path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/>',
+  medal: '<path d="M7.2 3h9.6l-3 6h-3.6z"/><circle cx="12" cy="15" r="6"/>',
+  crown: '<path d="M2 18h20l-2-11-5 4-3-6-3 6-5-4z"/><path d="M2 21h20"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  droplet: '<path d="M12 2.7 6.8 8a7.3 7.3 0 1 0 10.4 0z"/>',
+  lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  sparkles: '<path d="m12 3 1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M18 15.5 19 18l2.5 1-2.5 1L18 22.5 17 20l-2.5-1L17 18z"/>',
+  pencil: '<path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>',
+  bike: '<circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM12 17.5V14l-3-3 4-3 2 3h2"/>',
+  waves: '<path d="M2 6c1.5 0 1.5 1.5 3 1.5S6.5 6 8 6s1.5 1.5 3 1.5S12.5 6 14 6s1.5 1.5 3 1.5S18.5 6 20 6M2 12c1.5 0 1.5 1.5 3 1.5S6.5 12 8 12s1.5 1.5 3 1.5S12.5 12 14 12s1.5 1.5 3 1.5S18.5 12 20 12M2 18c1.5 0 1.5 1.5 3 1.5S6.5 18 8 18s1.5 1.5 3 1.5S12.5 18 14 18s1.5 1.5 3 1.5S18.5 18 20 18"/>',
+  footprints: '<path d="M4 16v-2.4C4 12 3 11 3 9a2 2 0 0 1 4 0c0 2-1 3-1 4.6V16zM14 20v-2.4c0-1.6-1-2.6-1-4.6a2 2 0 0 1 4 0c0 2-1 3-1 4.6V20z"/><path d="M4 20h3M14 16h3"/>',
+  activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+  message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
   heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
 };
 function icon(name, size = 18) {
@@ -2974,7 +2992,7 @@ const Strava = {
       App.stravaAwaitCode = false;
       App.saveState();
       App.render();
-      showMascot("Strava connected! 🏃 Syncing…");
+      showMascot("Strava connected. Syncing…");
       this.sync();
       return true;
     } catch (e) {
@@ -3004,7 +3022,7 @@ const Strava = {
       };
       App.saveState();
       history.replaceState(null, "", location.pathname + location.search);
-      setTimeout(() => { showMascot("Strava connected! 🏃 Syncing…"); this.sync(); }, 400);
+      setTimeout(() => { showMascot("Strava connected. Syncing…"); this.sync(); }, 400);
       return true;
     } catch (e) {
       history.replaceState(null, "", location.pathname + location.search);
@@ -3073,7 +3091,7 @@ const Strava = {
       if (added) App.addXP(added * XP.cardio, "cardio");
       App.saveState();
       App.render();
-      showMascot(added ? `Synced ${added} Strava ${added === 1 ? "activity" : "activities"}! +${added * XP.cardio} XP` : "Strava is up to date ✓");
+      showMascot(added ? `Synced ${added} Strava ${added === 1 ? "activity" : "activities"}! +${added * XP.cardio} XP` : "Strava is up to date");
     } catch (e) {
       showMascot(`Strava sync failed: ${e.message}`);
     }
@@ -3138,6 +3156,13 @@ const App = {
     if (!u.units) u.units = "lbs";
     u.theme = "dark"; // SherFit is dark-only; force returning light-mode users back
     if (!u.experience) u.experience = "inter";
+    // Coach copy cached before the Sheru rewrite can still contain emoji —
+    // drop it so it regenerates in the new voice.
+    if (this.state.coach) {
+      const stale = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+      if (this.state.coach.daily && stale.test(this.state.coach.daily.text || "")) this.state.coach.daily = { date: "", text: "", ai: false };
+      if (this.state.coach.weekly && stale.test(this.state.coach.weekly.text || "")) this.state.coach.weekly = { week: "", text: "" };
+    }
     if (typeof u.bodyweight !== "number") u.bodyweight = 180;
     if (typeof u.barWeight !== "number") u.barWeight = 45;
     if (typeof u.soundOn !== "boolean") u.soundOn = true;
@@ -3221,7 +3246,7 @@ const App = {
       d.allClosed = true;
       this.addXP(XP.dailyAll, "daily-all");
       this.checkBadges();
-      setTimeout(() => { celebrate("daily"); showMascot("Perfect day! 🔥"); }, 200);
+      setTimeout(() => { celebrate("daily"); showMascot("Perfect day. Full Sher.", "hyped"); }, 200);
     }
     this.saveState();
   },
@@ -3340,7 +3365,7 @@ const App = {
         this.saveState();
         this.view = "today";
         this.render();
-        this.showRankUp({ icon: "✅", name: "Backup restored" });
+        this.showRankUp({ icon: "check", name: "Backup restored" });
       } catch (e) {
         alert("Couldn't read that file — make sure it's a Plates JSON backup.");
       }
@@ -3614,7 +3639,7 @@ const App = {
       <div class="view">
         <div class="hero">
           ${this.renderXpStrip()}
-          <p class="greeting">${greeting()}, ${escapeHTML(this.state.user.name)} 👋</p>
+          <p class="greeting">${greeting()}, ${escapeHTML(this.state.user.name)}</p>
           <span class="date">${formatDateShort(today)} · ${escapeHTML(w.dayName)} day</span>
           <h1>Today's session.</h1>
           <p class="planned">${w.exercises.length} exercises · ${uV(plannedVolume).toLocaleString()} ${unitLabel()} planned · <span style="color:var(--accent)">${activeGoal().label}</span></p>
@@ -3649,9 +3674,9 @@ const App = {
     const line = (a) => {
       const km = a.distanceM ? ` · ${(a.distanceM / 1000).toFixed(1)} km` : "";
       const min = a.movingSec ? ` · ${Math.round(a.movingSec / 60)} min` : "";
-      const icon = /run/i.test(a.type) ? "🏃" : /ride|bike|cycl/i.test(a.type) ? "🚴" : /swim/i.test(a.type) ? "🏊" : /walk|hike/i.test(a.type) ? "🚶" : "❤️‍🔥";
+      const glyph = /run/i.test(a.type) ? icon("activity", 16) : /ride|bike|cycl/i.test(a.type) ? icon("bike", 16) : /swim/i.test(a.type) ? icon("waves", 16) : /walk|hike/i.test(a.type) ? icon("footprints", 16) : icon("flame", 16);
       return `<div class="setting" style="padding:10px 0;">
-        <span class="l">${icon} ${escapeHTML(a.name)}<span class="muted" style="font-weight:600;font-size:12px;">${km}${min}</span></span>
+        <span class="l">${glyph} ${escapeHTML(a.name)}<span class="muted" style="font-weight:600;font-size:12px;">${km}${min}</span></span>
         <span style="font-family:var(--font-num);font-weight:800;color:var(--accent);font-size:13px;">+${XP.cardio} XP</span>
       </div>`;
     };
@@ -3668,7 +3693,7 @@ const App = {
     const lv = levelInfo(u.xp);
     return `
       <div class="xp-strip">
-        <span class="streak" id="streakPill"><span class="flame">🔥</span> ${u.currentStreak}${u.streakFreezes ? ` <span class="freeze">❄︎${u.streakFreezes}</span>` : ""}</span>
+        <span class="streak" id="streakPill"><span class="flame">${icon("flame", 14)}</span> ${u.currentStreak}${u.streakFreezes ? ` <span class="freeze">${u.streakFreezes} FZ</span>` : ""}</span>
         <div class="xp-bar">
           <span class="xp-lvl">Lv ${lv.level}</span>
           <div class="xp-track"><div class="xp-fill" data-xp-fill data-pct="${lv.pct}"></div></div>
@@ -3703,7 +3728,7 @@ const App = {
     const workoutDone = this.state.workouts.some(x => x.date === todayISO());
     const todayFood = foodEntriesFor(todayISO());
     const water = d.water, meals = todayFood.length;
-    const ring = (label, val, target, color, icon) => {
+    const ring = (label, val, target, color, glyph) => {
       const pct = clamp(Math.round((val / target) * 100), 0, 100);
       const R = 22, C = 2 * Math.PI * R;
       const done = val >= target;
@@ -3712,7 +3737,7 @@ const App = {
           <circle class="dg-bg" cx="28" cy="28" r="${R}"/>
           <circle class="dg-fg" cx="28" cy="28" r="${R}" stroke="${color}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - pct / 100)).toFixed(1)}"/>
         </svg>
-        <span class="dg-icon">${done ? "✓" : icon}</span>
+        <span class="dg-icon">${done ? icon("check", 18) : glyph}</span>
         <div class="dg-label">${label}</div>
         <div class="dg-val">${val}/${target}</div>
       </div>`;
@@ -3721,20 +3746,20 @@ const App = {
       <div class="card daily-card mt-16">
         <div class="row-between">
           <div class="section-label">Daily goals</div>
-          <span class="muted" style="font-size:11px;">${d.allClosed ? "✅ Perfect day" : "Close all 3 for bonus XP"}</span>
+          <span class="muted" style="font-size:11px;">${d.allClosed ? "Perfect day" : "Close all 3 for bonus XP"}</span>
         </div>
         <div class="dg-rings mt-12">
-          ${ring("Workout", workoutDone ? 1 : 0, 1, "var(--accent)", "🏋️")}
-          ${ring("Water", water, DAILY_TARGETS.water, "var(--water)", "💧")}
-          ${ring("Food", meals, DAILY_TARGETS.meals, "var(--food)", "🍽️")}
+          ${ring("Workout", workoutDone ? 1 : 0, 1, "var(--accent)", icon("dumbbell", 18))}
+          ${ring("Water", water, DAILY_TARGETS.water, "var(--water)", icon("droplet", 18))}
+          ${ring("Food", meals, DAILY_TARGETS.meals, "var(--food)", icon("activity", 18))}
         </div>
         <div class="dg-actions mt-12">
           <div class="dg-counter">
             <button class="mini-btn" data-action="water-minus" ${water <= 0 ? "disabled" : ""}>–</button>
-            <span class="dg-counter-val">💧 ${water} cup${water === 1 ? "" : "s"}</span>
+            <span class="dg-counter-val">${icon("droplet", 14)} ${water} cup${water === 1 ? "" : "s"}</span>
             <button class="mini-btn" data-action="water-plus">+</button>
           </div>
-          <button class="btn" data-action="open-food">🍽️ Food diary${meals ? ` · ${dayNutrition(todayISO()).kcal} kcal` : ""}</button>
+          <button class="btn" data-action="open-food">${icon("activity", 16)} Food diary${meals ? ` · ${dayNutrition(todayISO()).kcal} kcal` : ""}</button>
         </div>
         ${meals ? `<div class="dg-meals">${todayFood.slice(0, 5).map(m => `<span class="dg-meal">${escapeHTML(m.name)} · ${m.kcal} kcal</span>`).join("")}</div>` : ""}
       </div>`;
@@ -3902,7 +3927,7 @@ const App = {
     if (!msgs.length) return "";
     return `
       <div class="goal-warn">
-        <div class="gw-head">⚠︎ Off your goal</div>
+        <div class="gw-head">Off your goal</div>
         <div class="gw-body">${msgs.join(" ")}</div>
         <button class="link-btn" data-action="ignore-goal-warn">Ignore for this session</button>
       </div>`;
@@ -4133,7 +4158,7 @@ const App = {
     }
     if (points.length < 2) {
       return `<div class="empty-state mt-12">
-        <div class="es-icon">📈</div>
+        <div class="es-icon">${icon("chart", 40)}</div>
         <div class="es-title">Not enough data yet</div>
         <div class="es-sub">Log ${escapeHTML(name)} in two sessions and your progress line appears here.</div>
       </div>`;
@@ -4206,7 +4231,7 @@ const App = {
       : sorted.length
         ? `<p class="muted" style="font-size:13px;padding:8px 2px;">No sessions match “${escapeHTML(this.historyQuery)}”.</p>`
         : `<div class="empty-state">
-             <div class="es-icon">🏋️</div>
+             <div class="es-icon">${icon("dumbbell", 40)}</div>
              <div class="es-title">No sessions yet</div>
              <div class="es-sub">Log your first workout from the Today tab and it'll show up here — heatmap and all.</div>
            </div>`;
@@ -4312,7 +4337,7 @@ const App = {
 
         <!-- RANK (consistency-driven) -->
         <div class="rank-card">
-          <div class="rank-badge">${rank.icon}</div>
+          <div class="rank-badge">${icon(rank.icon, 24)}</div>
           <div style="flex:1;min-width:0;">
             <div class="rank-name">${rank.name}</div>
             <div class="rank-meta">${rank.meta} · ${rank.weekDays} day${rank.weekDays === 1 ? "" : "s"} this week</div>
@@ -4334,7 +4359,7 @@ const App = {
           <div class="level-badge">${lv.level}</div>
           <div style="flex:1;min-width:0;">
             <div class="rank-name">Level ${lv.level}</div>
-            <div class="rank-meta">${lv.into}/${lv.span} XP · ❄︎ ${u.streakFreezes} freeze${u.streakFreezes === 1 ? "" : "s"} · ${u.xp.toLocaleString()} total</div>
+            <div class="rank-meta">${lv.into}/${lv.span} XP · ${u.streakFreezes} freeze${u.streakFreezes === 1 ? "" : "s"} · ${u.xp.toLocaleString()} total</div>
             <div class="rank-progress" style="margin-top:8px;"><div class="fill xp" data-rank-fill data-pct="${lv.pct}"></div></div>
           </div>
         </div>`; })()}
@@ -4349,7 +4374,7 @@ const App = {
         <div class="settings-list">
           <div class="setting stacked">
             <div class="row-between">
-              <span class="l">${done} / ${u.weeklyGoal} workouts this week${done >= u.weeklyGoal ? " 🎉" : ""}</span>
+              <span class="l">${done} / ${u.weeklyGoal} workouts this week${done >= u.weeklyGoal ? " · done" : ""}</span>
               <select class="exercise-select" data-action="set-weekly-goal" style="width:auto;min-width:96px;">
                 ${[2,3,4,5,6,7].map(n => `<option value="${n}" ${u.weeklyGoal === n ? "selected" : ""}>${n}/week</option>`).join("")}
               </select>
@@ -4363,7 +4388,7 @@ const App = {
         <div class="badge-grid">
           ${BADGES.map(b => { const got = this.state.badges.includes(b.id); return `
             <div class="badge ${got ? "got" : "locked"}" title="${escapeHTML(b.desc)}">
-              <div class="badge-ico">${got ? b.icon : "🔒"}</div>
+              <div class="badge-ico">${got ? icon(b.icon, 22) : icon("lock", 22)}</div>
               <div class="badge-name">${escapeHTML(b.name)}</div>
             </div>`; }).join("")}
         </div>
@@ -4412,8 +4437,8 @@ const App = {
           <div class="setting stacked">
             <span class="l">Anthropic API key</span>
             <input type="password" data-setting="apikey" value="${escapeHTML(u.apiKey)}" placeholder="sk-ant-…" autocomplete="off" style="width:100%;text-align:left;" />
-            <div class="goal-blurb" style="text-align:left;">${u.apiKey ? "✅ Connected — Sheru is live — real coaching, chat and program generation." : "Paste a key to give Sheru a real brain — coaching, chat and program generation. Without one he falls back to built-in rules and everything still works."}</div>
-            <div class="goal-blurb" style="text-align:left;color:var(--text-muted);">⚠︎ Stored only in this browser. A key in a local web app is visible in dev tools — use a personal key with a spend limit, and don't share this file.</div>
+            <div class="goal-blurb" style="text-align:left;">${u.apiKey ? "Connected — Sheru is live — real coaching, chat and program generation." : "Paste a key to give Sheru a real brain — coaching, chat and program generation. Without one he falls back to built-in rules and everything still works."}</div>
+            <div class="goal-blurb" style="text-align:left;color:var(--text-muted);">Stored only in this browser. A key in a local web app is visible in dev tools — use a personal key with a spend limit, and don't share this file.</div>
           </div>
           <div class="setting">
             <span class="l">Model</span>
@@ -4554,7 +4579,7 @@ const App = {
           </div>
         </div>
 
-        <button class="btn btn-primary btn-block mt-12" data-action="open-generator">✨ Generate with AI</button>
+        <button class="btn btn-primary btn-block mt-12" data-action="open-generator">${icon("sparkles", 16)} Ask Sheru to build one</button>
 
         <div class="day-chips mt-16">
           ${dayChips}
@@ -4697,7 +4722,7 @@ const App = {
         key: "equipmentKey", title: "What do you have?", sub: "Exercises get filtered to your gear.",
         type: "single",
         options: [
-          { value: "full", label: "🏋️ Full gym", hint: "everything" },
+          { value: "full", label: "Full gym", hint: "everything" },
           { value: "barbell", label: "Barbell + rack", hint: "barbell & bodyweight" },
           { value: "dumbbell", label: "Dumbbells", hint: "dumbbell & bodyweight" },
           { value: "bodyweight", label: "Bodyweight only", hint: "no equipment" },
@@ -4763,7 +4788,7 @@ const App = {
       inner = `
         <div class="flow-coach"><span class="dot"></span>Plates AI</div>
         <h2 class="flow-q">Here's your plan</h2>
-        <p class="flow-sub">${g.aiBuilt ? "✨ Built by Claude · " : ""}${escapeHTML(program.name)} — ${program.days.length} days. Tweak anything later in Program.</p>
+        <p class="flow-sub">${g.aiBuilt ? "Built by Sheru · " : ""}${escapeHTML(program.name)} — ${program.days.length} days. Tweak anything later in Program.</p>
         <div class="preview-scroll">${daysHTML}</div>
         <div class="flow-actions">
           <button class="btn" data-gen-restart>Start over</button>
@@ -5364,7 +5389,7 @@ const App = {
       b.disabled = true; b.textContent = "Testing…";
       try {
         const r = await callClaude({ system: [{ type: "text", text: "You are a test." }], messages: [{ role: "user", content: "Reply with exactly: OK" }], maxTokens: 16 });
-        alert(r ? `Connected ✅ (${aiModel()} replied "${r}")` : "Connected, but empty reply.");
+        alert(r ? `Connected (${aiModel()} replied "${r}")` : "Connected, but empty reply.");
       } catch (e) {
         alert("Connection failed: " + e.message);
       } finally { b.disabled = false; b.textContent = "Test"; }
@@ -5794,11 +5819,11 @@ const App = {
         <div class="flow-coach"><span class="dot"></span>Physique AI</div>
         <h2 class="flow-q">Your assessment</h2>
         <p class="flow-sub">${escapeHTML(r.assessment || "")}</p>
-        <div class="phys-section"><div class="phys-h">💪 Strengths</div>${(r.strengths || []).map(s => `<div class="phys-li">${escapeHTML(s)}</div>`).join("")}</div>
-        <div class="phys-section"><div class="phys-h">🎯 Priorities</div>${(r.priorities || []).map(pr => `<div class="phys-li"><strong style="text-transform:capitalize">${escapeHTML(pr.muscle)}</strong> — ${escapeHTML(pr.why)}</div>`).join("")}</div>
-        <div class="phys-section"><div class="phys-h">📋 Recommendations</div>${(r.recommendations || []).map(s => `<div class="phys-li">${escapeHTML(s)}</div>`).join("")}</div>
+        <div class="phys-section"><div class="phys-h">Strengths</div>${(r.strengths || []).map(s => `<div class="phys-li">${escapeHTML(s)}</div>`).join("")}</div>
+        <div class="phys-section"><div class="phys-h">Priorities</div>${(r.priorities || []).map(pr => `<div class="phys-li"><strong style="text-transform:capitalize">${escapeHTML(pr.muscle)}</strong> — ${escapeHTML(pr.why)}</div>`).join("")}</div>
+        <div class="phys-section"><div class="phys-h">Recommendations</div>${(r.recommendations || []).map(s => `<div class="phys-li">${escapeHTML(s)}</div>`).join("")}</div>
         <div class="flow-actions" style="flex-direction:column;">
-          <button class="btn btn-primary btn-block" data-phys-program>✨ Build a program for this</button>
+          <button class="btn btn-primary btn-block" data-phys-program>Build this program</button>
           <button class="btn btn-block" data-phys-restart>New analysis</button>
         </div>`;
     } else {
@@ -5816,7 +5841,7 @@ const App = {
         </div>
         <textarea class="phys-context" id="physCtx" placeholder="Optional context — your goals, what you want to bring up, injuries…">${escapeHTML(p.context)}</textarea>
         ${p.error ? `<div class="phys-error">${escapeHTML(p.error)}</div>` : ""}
-        <div class="phys-privacy">🔒 Photos are sent to Anthropic's Claude API for this analysis only and are not stored anywhere else.</div>
+        <div class="phys-privacy">Photos are sent to Anthropic's Claude API for this analysis only and are not stored anywhere else.</div>
         <div class="flow-actions">
           <button class="btn" data-phys-close>Cancel</button>
           <button class="btn btn-primary" data-phys-analyze ${p.busy ? "disabled" : ""}>${p.busy ? "Analyzing…" : "Analyze"}</button>
@@ -5864,7 +5889,7 @@ const App = {
         ${items.map(e => `<div class="food-row">
           <div style="min-width:0;flex:1;"><div class="food-name">${escapeHTML(e.name)}${e.brand ? ` <span class="muted">${escapeHTML(e.brand)}</span>` : ""}</div>
           <div class="food-macros">${e.kcal} kcal · P${e.protein} · C${e.carbs} · F${e.fat}${e.qty ? ` · ${escapeHTML(e.qty)}` : ""}</div></div>
-          <button class="food-star" data-food-save="${e.id}" title="Save food">⭐</button>
+          <button class="food-star" data-food-save="${e.id}" title="Save food">${icon("star", 15)}</button>
           <button class="food-del" data-food-del="${e.id}">×</button>
         </div>`).join("") || `<div class="food-empty">Nothing logged</div>`}
         <button class="link-btn" data-food-add="${meal}">+ Add food</button>
@@ -5918,10 +5943,10 @@ const App = {
   // Save a food for one-tap re-logging later (dedup by name+brand).
   saveFood(entry) {
     const key = (entry.name + (entry.brand || "")).toLowerCase().trim();
-    if (this.state.savedFoods.some(s => (s.name + (s.brand || "")).toLowerCase().trim() === key)) { showMascot("Already saved 👍"); return; }
+    if (this.state.savedFoods.some(s => (s.name + (s.brand || "")).toLowerCase().trim() === key)) { showMascot("Already saved."); return; }
     this.state.savedFoods.unshift({ id: "s" + Date.now().toString(36), name: entry.name, brand: entry.brand || "", kcal: entry.kcal, protein: entry.protein, carbs: entry.carbs, fat: entry.fat, qty: entry.qty || "" });
     this.state.savedFoods = this.state.savedFoods.slice(0, 50);
-    this.saveState(); showMascot("Saved to your foods ⭐");
+    this.saveState(); showMascot("Saved to your foods.");
   },
   // Saved foods + recent distinct entries, for the quick-add list.
   quickAddFoods() {
@@ -6005,7 +6030,7 @@ const App = {
         <div class="flow-coach"><span class="dot"></span>AI meal photo</div>
         <h2 class="flow-q">Snap your meal</h2>
         <p class="flow-sub">Claude estimates the calories and macros. ${hasApiKey() ? "" : "Needs your API key (Profile)."}</p>
-        <label class="phys-add" style="width:100%;height:120px;">📷 Add meal photo<input type="file" accept="image/*" capture="environment" id="fa-photo" hidden></label>
+        <label class="phys-add" style="width:100%;height:120px;">${icon("camera", 20)} Add meal photo<input type="file" accept="image/*" capture="environment" id="fa-photo" hidden></label>
         ${fa.busy ? `<p class="flow-sub mt-12">Analyzing…</p>` : ""}
         ${fa.error ? `<div class="phys-error">${escapeHTML(fa.error)}</div>` : ""}
         <div class="flow-actions"><button class="btn" data-food-menu>Back</button></div>`;
@@ -6017,7 +6042,7 @@ const App = {
         <div class="quick-add">
           <div class="phys-h">Quick add</div>
           ${quick.map((q, i) => `<button class="quick-row" data-quick="${i}">
-            <span class="quick-name">${q._saved ? "⭐ " : ""}${escapeHTML(q.name)}${q.brand ? ` <span class="muted">${escapeHTML(q.brand)}</span>` : ""}</span>
+            <span class="quick-name">${q._saved ? icon("star", 12) + " " : ""}${escapeHTML(q.name)}${q.brand ? ` <span class="muted">${escapeHTML(q.brand)}</span>` : ""}</span>
             <span class="quick-kcal">${q.kcal} kcal +</span>
           </button>`).join("")}
         </div>` : "";
@@ -6025,10 +6050,10 @@ const App = {
         <div class="flow-coach"><span class="dot"></span>Add to ${fa.meal}</div>
         <h2 class="flow-q">Log food</h2>
         <div class="food-menu">
-          <button class="food-menu-btn" data-food-mode="search">🔎<span>Search database</span></button>
-          <button class="food-menu-btn" data-food-mode="scan">📷<span>Scan barcode</span></button>
-          <button class="food-menu-btn" data-food-mode="photo">✨<span>AI meal photo</span></button>
-          <button class="food-menu-btn" data-food-mode="manual">✏️<span>Manual entry</span></button>
+          <button class="food-menu-btn" data-food-mode="search">${icon("search", 26)}<span>Search database</span></button>
+          <button class="food-menu-btn" data-food-mode="scan">${icon("camera", 26)}<span>Scan barcode</span></button>
+          <button class="food-menu-btn" data-food-mode="photo">${icon("sparkles", 26)}<span>AI meal photo</span></button>
+          <button class="food-menu-btn" data-food-mode="manual">${icon("pencil", 26)}<span>Manual entry</span></button>
         </div>
         ${quickHTML}
         <div class="flow-actions"><button class="btn" data-food-close>Cancel</button></div>`;
@@ -6215,13 +6240,13 @@ const App = {
     if (deload) return `Heads up — your last 10 days are averaging RPE ${deload.avgRpe} with strength flat. A lighter week now will pay off. Drop loads ~10%.`;
     if (!doneToday && this.state.activeWorkout) {
       const n = this.state.activeWorkout.exercises.length;
-      return `${u.currentStreak ? `🔥 ${u.currentStreak}-day streak on the line. ` : ""}Today is ${this.state.activeWorkout.dayName} — ${n} exercises queued. Knock out the first set and you're rolling.`;
+      return `${u.currentStreak ? `${u.currentStreak}-day streak on the line. ` : ""}Today is ${this.state.activeWorkout.dayName} — ${n} exercises queued. Knock out the first set and you're rolling.`;
     }
     if (doneToday) {
       if (ringsLeft > 0) return `Session done — strong. ${ringsLeft} daily ring${ringsLeft === 1 ? "" : "s"} left: ${["workout","water","food"].filter(k=>!d.rings[k]).join(", ")}. Close them for the bonus.`;
       return `Perfect day — workout in, all rings closed, ${u.currentStreak}-day streak. This is exactly how progress compounds.`;
     }
-    if (wkDays >= u.weeklyGoal) return `You've already hit your ${u.weeklyGoal}-workout weekly goal 🎉 Anything today is a bonus.`;
+    if (wkDays >= u.weeklyGoal) return `You've already hit your ${u.weeklyGoal}-workout weekly goal. Anything today is a bonus.`;
     return `${u.weeklyGoal - wkDays} workout${u.weeklyGoal - wkDays === 1 ? "" : "s"} left to hit your weekly goal. A rest day is fine — just keep the rhythm.`;
   },
   // Ensure today's check-in is cached: rule-based instantly, AI upgrade if keyed.
@@ -6261,12 +6286,12 @@ const App = {
           <div class="coach-card-head"><span class="dot"></span>Coach${c.ai ? "" : ""}</div>
           <div class="row gap-8">
             <button class="icon-btn" data-action="coach-refresh" title="Refresh">↻</button>
-            <button class="icon-btn" data-action="weekly-review" title="Weekly review">📊</button>
+            <button class="icon-btn" data-action="weekly-review" title="Weekly review">${icon("chart", 16)}</button>
           </div>
         </div>
         <p class="coach-card-text mt-8" data-coach-card-text>${escapeHTML(c.text || this.ruleDailyCheckin())}</p>
         <div class="coach-card-actions mt-12">
-          <button class="link-btn" data-action="open-coach">💬 Chat with coach</button>
+          <button class="link-btn" data-action="open-coach">${icon("message", 15)} Chat with Sheru</button>
         </div>
       </div>`;
   },
@@ -6411,7 +6436,7 @@ const App = {
           <div class="kpi"><div class="v">${(uV(totalVolume)/1000).toFixed(1)}K</div><div class="l">${unitLabel()} volume</div></div>
           <div class="kpi"><div class="v">${setsCompleted}</div><div class="l">sets</div></div>
           <div class="kpi"><div class="v">${prsHit}</div><div class="l">PRs</div></div>
-          <div class="kpi"><div class="v">${streak}🔥</div><div class="l">${streakInc ? "streak +1" : "streak"}</div></div>
+          <div class="kpi"><div class="v">${streak}</div><div class="l">${streakInc ? "streak +1" : "streak"}</div></div>
         </div>
         <button class="btn btn-primary btn-block" data-action="close-modal">Continue</button>
       </div>
@@ -6430,7 +6455,7 @@ const App = {
     const el = document.createElement("div");
     el.className = "pr-banner";
     el.innerHTML = `
-      <div class="big">⚡ NEW PR — ${escapeHTML(exerciseName)}</div>
+      <div class="big">${icon("trophy", 20)} NEW PR — ${escapeHTML(exerciseName)}</div>
       <div class="small">${uWs(set.weight)} × ${set.reps} reps · est ${uWs(e1rm(set.weight, set.reps))} 1RM</div>
     `;
     document.body.appendChild(el);
@@ -6444,7 +6469,7 @@ const App = {
     const el = document.createElement("div");
     el.className = "rank-banner";
     el.innerHTML = `
-      <div class="big">${rank.icon} RANK UP — ${escapeHTML(rank.name)}</div>
+      <div class="big">${icon(rank.icon, 20)} RANK UP — ${escapeHTML(rank.name)}</div>
       <div class="small">You've earned a new rank. Keep stacking sessions.</div>
     `;
     document.body.appendChild(el);
@@ -6455,7 +6480,7 @@ const App = {
   // Premium level-up celebration (full-screen, CSS-animated).
   showLevelUp(level) {
     celebrate("levelup");
-    showMascot(`Level ${level}! 💪`);
+    showMascot(`Level ${level}. Sheru saw that.`, "hyped");
     document.getElementById("levelupOverlay")?.remove();
     const el = document.createElement("div");
     el.className = "modal-bg levelup-bg";
@@ -6465,7 +6490,7 @@ const App = {
         <div class="levelup-rings"><span></span><span></span><span></span></div>
         <div class="levelup-badge">${level}</div>
         <div class="levelup-title">LEVEL UP</div>
-        <div class="levelup-sub">You reached level ${level}${level % 3 === 0 ? " · +1 streak freeze ❄︎" : ""}</div>
+        <div class="levelup-sub">You reached level ${level}${level % 3 === 0 ? " · +1 streak freeze" : ""}</div>
         <button class="btn btn-primary btn-block mt-16" data-action="close-levelup">Keep going</button>
       </div>`;
     document.body.appendChild(el);
@@ -6479,7 +6504,7 @@ const App = {
     const el = document.createElement("div");
     el.className = "rank-banner badge-banner";
     el.innerHTML = `
-      <div class="big">${badge.icon} ACHIEVEMENT — ${escapeHTML(badge.name)}</div>
+      <div class="big">${icon(badge.icon, 20)} ACHIEVEMENT — ${escapeHTML(badge.name)}</div>
       <div class="small">${escapeHTML(badge.desc)} · +20 XP</div>
     `;
     document.body.appendChild(el);
